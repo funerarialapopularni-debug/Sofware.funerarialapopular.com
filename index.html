@@ -480,7 +480,7 @@ body.offline [title="Crear orden de servicio"],body.offline #viewActions,body.of
       <div><b id="brandName">La Popular</b><small>Sistema de gestión</small></div>
     </div>
     <nav id="nav"></nav>
-    <div class="side-foot"><div id="sucBox"></div><span class="user-chip" id="userChip"></span><a onclick="logout()">Cerrar sesión</a></div>
+    <div class="side-foot"><div id="sucBox"></div><span class="user-chip" id="userChip"></span><a onclick="cambiarPinForm(false)">Cambiar mi PIN</a> · <a onclick="logout()">Cerrar sesión</a></div>
   </aside>
   <main>
     <div class="top">
@@ -543,25 +543,44 @@ async function load() {
 function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 function esFallaRed(e) { return /network|http 0|failed to fetch|conexi|timeout|internet/i.test(String((e && e.message) || e)); }
-async function hashPin(usuario, pin) {
-  try {
-    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('flp|' + usuario + '|' + pin));
-    return Array.from(new Uint8Array(b)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
-  } catch (e) { return ''; }
+/** La copia local se guarda CIFRADA (AES-GCM) con una llave que sale del PIN (PBKDF2, 200 000 vueltas). */
+async function llaveDePin(usuario, pin, salB64) {
+  var sal = salB64 ? Uint8Array.from(atob(salB64), function (c) { return c.charCodeAt(0); }) : crypto.getRandomValues(new Uint8Array(16));
+  var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(usuario + '|' + pin), 'PBKDF2', false, ['deriveKey']);
+  var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sal, iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  return { key: key, sal: btoa(String.fromCharCode.apply(null, sal)) };
 }
-/** Guarda en este equipo lo último que se cargó, para consultarlo si se va el internet. */
-function guardarCopia() {
-  if (!S.user || !S.data) return;
-  var d = Object.assign({}, S.data, { bitacora: [], movimientos: [] });
-  var copia = { at: new Date().toISOString(), user: S.user, data: d };
-  if (!lsSet('flp_copia_' + S.user.usuario, copia)) {
-    copia.data = Object.assign({}, d, { facturas: d.facturas.slice(-300), pagos: d.pagos.slice(-500), cotizaciones: d.cotizaciones.slice(-100) });
-    lsSet('flp_copia_' + S.user.usuario, copia);
-  }
+function b64(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); }
+function deB64(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
+async function cifrar(llave, obj) {
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, llave.key, new TextEncoder().encode(JSON.stringify(obj)));
+  return { sal: llave.sal, iv: b64(iv), ct: b64(ct) };
+}
+async function descifrar(llave, paq) {
+  var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(paq.iv) }, llave.key, deB64(paq.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+var LLAVE = null; // vive solo en memoria mientras la sesión está abierta
+// Borra copias viejas sin cifrar que hayan quedado de versiones anteriores.
+(function () { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('flp_copia_') === 0) { var c = JSON.parse(localStorage.getItem(k) || '{}'); if (!c.ct) localStorage.removeItem(k); } }); var m = JSON.parse(localStorage.getItem('flp_usuarios_offline') || '{}'); Object.keys(m).forEach(function (u) { delete m[u].h; }); localStorage.setItem('flp_usuarios_offline', JSON.stringify(m)); } catch (e) {} })();
+/** Guarda en este equipo (cifrado) lo último que se cargó, para consultarlo si se va el internet. */
+async function guardarCopia() {
+  if (!S.user || !S.data || !LLAVE) return;
+  try {
+    var d = Object.assign({}, S.data, { bitacora: [], movimientos: [] });
+    var paq = await cifrar(LLAVE, { at: new Date().toISOString(), user: S.user, data: d });
+    paq.at = new Date().toISOString();
+    if (!lsSet('flp_copia_' + S.user.usuario, paq)) {
+      d = Object.assign({}, d, { facturas: d.facturas.slice(-300), pagos: d.pagos.slice(-500), cotizaciones: d.cotizaciones.slice(-100) });
+      paq = await cifrar(LLAVE, { at: new Date().toISOString(), user: S.user, data: d }); paq.at = new Date().toISOString();
+      lsSet('flp_copia_' + S.user.usuario, paq);
+    }
+  } catch (e) {}
 }
 function usuariosConCopia() {
   var users = lsGet('flp_usuarios_offline') || {};
-  return Object.keys(users).filter(function (u) { return lsGet('flp_copia_' + u); }).map(function (u) { return users[u]; });
+  return Object.keys(users).filter(function (u) { var c = lsGet('flp_copia_' + u); return c && c.ct; }).map(function (u) { return users[u]; });
 }
 function fechaHora(iso) { var d = new Date(iso); return d.toLocaleDateString('es-NI', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('es-NI', { hour: 'numeric', minute: '2-digit' }); }
 function bannerOffline() {
@@ -569,6 +588,7 @@ function bannerOffline() {
   document.body.classList.toggle('offline', !!S.offline);
   if (!S.offline) { b.classList.add('hidden'); return; }
   var c = S.user && lsGet('flp_copia_' + S.user.usuario);
+  if (c && !c.at) c = null;
   b.innerHTML = '<b>Sin internet · Modo de solo consulta.</b> <span>Puede ver precios, catálogo, clientes, planes y órdenes' + (c ? ' (datos del ' + fechaHora(c.at) + ')' : '') + '. No se puede facturar ni cobrar hasta que vuelva la conexión.</span> <button onclick="probarConexion(true)">Reintentar</button>';
   b.classList.remove('hidden');
 }
@@ -608,8 +628,11 @@ function pantallaOffline(box) {
 var USERS_OFF = [];
 function elegirOffline(i) { USERS = USERS_OFF.map(function (u) { return Object.assign({ offline: true }, u); }); elegirUsuario(i); }
 async function entrarOffline() {
-  var u = LOGIN_USER, c = lsGet('flp_copia_' + u.usuario);
-  if (!c || (await hashPin(u.usuario, pinBuf)) !== u.h) { document.getElementById('pinErr').textContent = 'PIN incorrecto, intente de nuevo'; pinBuf = ''; drawDots(); return; }
+  var u = LOGIN_USER, paq = lsGet('flp_copia_' + u.usuario), c = null;
+  document.getElementById('pinErr').textContent = 'Abriendo datos guardados…';
+  try { LLAVE = await llaveDePin(u.usuario, pinBuf, paq.sal); c = await descifrar(LLAVE, paq); } catch (e) { LLAVE = null; }
+  if (!c) { document.getElementById('pinErr').textContent = 'PIN incorrecto, intente de nuevo'; pinBuf = ''; drawDots(); return; }
+  document.getElementById('pinErr').textContent = '';
   S.token = ''; S.user = c.user; S.data = c.data; S.view = 'inicio'; S.suc = c.user.sucursalId || ''; S.offline = true;
   pinBuf = ''; drawDots();
   document.getElementById('login').classList.add('hidden');
@@ -704,22 +727,44 @@ async function tryLogin() {
   if (LOGIN_USER.offline) return entrarOffline();
   try {
     var r = await run('login', { usuario: usuario, pin: pinBuf });
-    var hp = await hashPin(usuario, pinBuf), mapa = lsGet('flp_usuarios_offline') || {};
-    if (hp) { mapa[usuario] = { usuario: usuario, nombre: r.user.nombre, rol: r.user.rol, h: hp }; lsSet('flp_usuarios_offline', mapa); }
+    var pinUsado = pinBuf, mapa = lsGet('flp_usuarios_offline') || {};
+    try { LLAVE = await llaveDePin(usuario, pinUsado); } catch (e) { LLAVE = null; }
+    if (LLAVE) { mapa[usuario] = { usuario: usuario, nombre: r.user.nombre, rol: r.user.rol }; lsSet('flp_usuarios_offline', mapa); }
     S.offline = false; bannerOffline();
     S.token = r.token; S.user = r.user; S.view = 'inicio'; S.suc = r.user.sucursalId || '';
     pinBuf = ''; drawDots();
     document.getElementById('login').classList.add('hidden');
     document.getElementById('app').classList.remove('hidden');
     await load();
+    if (r.cambiarPin) cambiarPinForm(true);
   } catch (e) {
     document.getElementById('pinErr').textContent = e.message === 'Usuario o PIN incorrecto' ? 'PIN incorrecto, intente de nuevo' : e.message;
     pinBuf = ''; drawDots();
   }
 }
+function cambiarPinForm(obligado) {
+  modal(obligado ? 'Cambie su PIN' : 'Cambiar mi PIN',
+    (obligado ? '<div class="hint" style="margin-bottom:12px"><b>Por seguridad cambie su PIN ahora.</b> El que usó es muy fácil de adivinar' + (S.user.rol === 'Administrador' ? ' (un administrador necesita al menos 6 números)' : '') + '.</div>' : '') +
+    '<div class="form"><label class="full">PIN actual<input id="pc_act" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>' +
+    '<label>PIN nuevo<input id="pc_new" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>' +
+    '<label>Repita el PIN nuevo<input id="pc_rep" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label></div>' +
+    '<p class="muted">Use ' + (S.user.rol === 'Administrador' ? '6 a 8' : '4 a 8') + ' números. No use su fecha de nacimiento, ni 123456, ni números repetidos.</p>',
+    (obligado ? '' : '<button class="btn light" onclick="closeModal()">Cancelar</button>') + '<button class="btn gold" onclick="guardarPin(' + (obligado ? 'true' : 'false') + ')">Guardar PIN</button>');
+  if (obligado) document.getElementById('modal').onclick = null;
+}
+async function guardarPin(obligado) {
+  var a = val('pc_act'), n = val('pc_new');
+  if (n !== val('pc_rep')) return toast('Los dos PIN nuevos no coinciden', true);
+  try {
+    await act('cambiarPin', { actual: a, nuevo: n }, 'PIN cambiado');
+    LLAVE = await llaveDePin(S.user.usuario, n).catch(function () { return null; });
+    guardarCopia();
+    closeModal();
+  } catch (e) {}
+}
 function logout(expirada) {
   if (!expirada && S.token && !S.offline) { run('logout').catch(function () {}); }
-  S.token = ''; S.user = null; pinBuf = ''; S.data = null; S.offline = false; bannerOffline(); drawDots();
+  S.token = ''; S.user = null; pinBuf = ''; S.data = null; S.offline = false; LLAVE = null; bannerOffline(); drawDots();
   closeModal();
   document.getElementById('app').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
@@ -1006,7 +1051,7 @@ function kpi(t, v, s, goTo) { return '<div class="kpi" onclick="go(\'' + goTo + 
 
 /* ======================= INVENTARIO ======================= */
 function view_inventario() {
-  setActions('<button class="btn light" onclick="kardex()">Movimientos</button> <button class="btn gold" onclick="productoForm()">＋ Nuevo producto</button>');
+  setActions('<button class="btn light" onclick="kardex()">Movimientos</button>' + (isAdmin() ? ' <button class="btn gold" onclick="productoForm()">＋ Nuevo producto</button>' : ''));
   var q = filtro('inv'), cat = S.filtros.invCat || '';
   var rows = S.data.productos.filter(function (p) { return p.activo && match(p, q) && (!cat || p.categoria === cat); });
   var cats = categorias();
@@ -1021,7 +1066,7 @@ function view_inventario() {
     var st = ci ? (ci.disp === null ? '<span class="muted">Solo servicios</span>' : (ci.disp <= 0 ? badge('Agotado') : '<span class="muted">alcanza para</span> <b>' + ci.disp + '</b>')) : p.esServicio ? '<span class="muted">Servicio</span>' : (n2(p.stock) <= 0 ? badge('Agotado') + ' ' : (n2(p.stock) <= n2(p.minimo) ? badge('Stock bajo') + ' ' : '')) + (p.esServicio ? '' : '<b>' + p.stock + '</b>');
     h += '<tr><td>' + esc(p.codigo) + '</td><td>' + (p.foto ? '<img class="mini-foto" src="' + esc(p.foto) + '=w120" alt="" onclick="verFoto(\'' + p.id + '\')">' : '') + '<b>' + esc(p.nombre) + '</b>' + (ci ? '<span class="combo-tag">COMBO</span>' : '') + dtag + '<div class="muted">' + (ci ? ci.comps.map(function (c) { return c.cantidad + '× ' + esc(c.nombre); }).join(' + ') + (ci.ahorro ? ' · <b style="color:var(--ok)">ahorra ' + money(ci.ahorro) + '</b>' : '') : esc(p.descripcion) + (esAtaud(p) ? '<div style="color:var(--gold);font-size:12px">✓ Incluye ' + esc(incluyeAtaud()) + '</div>' : '')) + '</div></td><td>' + esc(p.categoria) + '</td><td class="num">' + money(p.precio) + '</td><td class="num muted">' + money(p.costo) + '</td><td class="num">' + st + '</td><td class="num">' + (ap ? badge(ap + ' reservado(s)') : '—') + '</td><td class="acts">' +
       (p.esServicio || !isAdmin() ? '' : '<button class="btn sm light" onclick="stockForm(\'' + p.id + '\')">± Stock</button>') +
-      '<button class="btn sm light" onclick="productoForm(\'' + p.id + '\')">Editar</button></td></tr>';
+      (isAdmin() ? '<button class="btn sm light" onclick="productoForm(\'' + p.id + '\')">Editar</button>' : '') + '</td></tr>';
   });
   setView(h + '</table></div></div>');
 }
@@ -1703,7 +1748,7 @@ function view_catalogo() {
 }
 function verFoto(pid) {
   var p = byId('productos', pid);
-  if (!p.foto) { if (isAdmin() || S.user.rol === 'Cajero') productoForm(pid); return; }
+  if (!p.foto) { if (isAdmin()) productoForm(pid); return; }
   var m = document.getElementById('modal');
   m.innerHTML = '<div class="visor" onclick="closeModal()"><img src="' + esc(p.foto) + '=w1600" alt=""><div class="visor-txt"><b>' + esc(p.nombre) + '</b> · ' + money(p.precio) + (esAtaud(p) ? '<br><span>Incluye ' + esc(incluyeAtaud()) + '</span>' : '') + '</div></div>';
   m.classList.remove('hidden');
