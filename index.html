@@ -1505,7 +1505,7 @@ function closeModal() {
 /* Facturas y recibos: ORIGINAL y COPIA en la misma hoja carta. Logo como marca de agua y en la esquina. */
 function sucOrden() {
   var su = (S.data.sucursales || []).filter(function (x) { return x.activo; });
-  return su.sort(function (a, b) { return (a.nombre === 'Casa matriz' ? -1 : 0) - (b.nombre === 'Casa matriz' ? -1 : 0); });
+  return su.sort(function (a, b) { return (/Chinandega|Casa matriz/.test(a.nombre) ? -1 : 0) - (/Chinandega|Casa matriz/.test(b.nombre) ? -1 : 0); });
 }
 function docHead(titulo, numero, fecha, etiqueta, sucId) {
   var c = S.data.config;
