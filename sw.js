@@ -2,7 +2,7 @@
    - La interfaz se guarda para que abra aunque no haya internet (modo de solo consulta).
    - Librerías, letras y fotos del catálogo se guardan al usarlas.
    - Los datos y las operaciones van siempre en vivo a la API (nunca se guardan aquí). */
-const CACHE = 'lapopular-v5';
+const CACHE = 'lapopular-v6';
 const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon.png?v=2', './icon-192.png?v=2'];
 const LIBS = [
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',

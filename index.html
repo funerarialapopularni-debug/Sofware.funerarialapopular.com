@@ -726,17 +726,25 @@ async function tryLogin() {
   var usuario = LOGIN_USER.usuario;
   if (LOGIN_USER.offline) return entrarOffline();
   try {
-    var r = await run('login', { usuario: usuario, pin: pinBuf });
-    var pinUsado = pinBuf, mapa = lsGet('flp_usuarios_offline') || {};
-    try { LLAVE = await llaveDePin(usuario, pinUsado); } catch (e) { LLAVE = null; }
-    if (LLAVE) { mapa[usuario] = { usuario: usuario, nombre: r.user.nombre, rol: r.user.rol }; lsSet('flp_usuarios_offline', mapa); }
+    S.data = null;
+    var r = await run('login', { usuario: usuario, pin: pinBuf, _reload: true });
+    var pinUsado = pinBuf;
+    LLAVE = null;
     S.offline = false; bannerOffline();
     S.token = r.token; S.user = r.user; S.view = 'inicio'; S.suc = r.user.sucursalId || '';
     pinBuf = ''; drawDots();
     document.getElementById('login').classList.add('hidden');
     document.getElementById('app').classList.remove('hidden');
-    await load();
+    if (S.data) render(); else await load();
     if (r.cambiarPin) cambiarPinForm(true);
+    // La llave de la copia sin internet se prepara después de mostrar la app, para no demorar la entrada.
+    llaveDePin(usuario, pinUsado).then(function (k) {
+      if (!S.user || S.user.usuario !== usuario || LLAVE) return;
+      LLAVE = k;
+      var mapa = lsGet('flp_usuarios_offline') || {};
+      mapa[usuario] = { usuario: usuario, nombre: r.user.nombre, rol: r.user.rol }; lsSet('flp_usuarios_offline', mapa);
+      guardarCopia();
+    }).catch(function () {});
   } catch (e) {
     document.getElementById('pinErr').textContent = e.message === 'Usuario o PIN incorrecto' ? 'PIN incorrecto, intente de nuevo' : e.message;
     pinBuf = ''; drawDots();
