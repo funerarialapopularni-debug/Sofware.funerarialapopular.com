@@ -464,9 +464,24 @@ async function load() {
   S.data = await run('getAll');
   render();
 }
+/** Si el administrador está en "Todas las sucursales", pregunta en cuál se emite el documento. */
+async function pedirSucursal() {
+  var ops = {}; sucActivas().forEach(function (x) { ops[x.id] = x.nombre; });
+  var r = await Swal.fire({ title: '¿En qué sucursal se emite?', input: 'select', inputOptions: ops, inputValue: sucActivas()[0] && sucActivas()[0].id,
+    html: '<span style="font-size:14px">La numeración de facturas y recibos es distinta en cada sucursal.<br>Puede dejarla fija en el selector de abajo a la izquierda.</span>',
+    showCancelButton: true, confirmButtonText: 'Continuar', cancelButtonText: 'Cancelar' });
+  if (!r.isConfirmed || !r.value) return false;
+  S.suc = r.value;
+  return true;
+}
 async function act(action, payload, msg) {
   try {
-    var r = await run(action, Object.assign({}, payload, { _reload: true }));
+    var r;
+    try { r = await run(action, Object.assign({}, payload, { _reload: true })); }
+    catch (e1) {
+      if (!/sucursal está trabajando/.test(e1.message) || !(await pedirSucursal())) throw e1;
+      r = await run(action, Object.assign({}, payload, { _reload: true }));
+    }
     if (msg) toast(msg);
     render();
     return r;
