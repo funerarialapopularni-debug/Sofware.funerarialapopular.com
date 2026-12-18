@@ -649,6 +649,7 @@ function telWa(tel) {
 }
 function fillTpl(tpl, vars) {
   vars.funeraria = S.data.config.nombre;
+  vars.whatsapp = waBonito(S.data.config.whatsapp);
   return String(tpl || '').replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
 }
 async function enviarWa(tel, msg, tipo, cliente, ref) {
@@ -1813,7 +1814,7 @@ function view_config() {
   var tpl = function (k, l) { return '<label class="full">' + l + '<textarea class="tpl" id="cfg_' + k + '" rows="3">' + esc(c[k]) + '</textarea></label>'; };
   var f = function (k, l, ph, type) { return '<label>' + l + '<input id="cfg_' + k + '" type="' + (type || 'text') + '" value="' + esc(c[k]) + '" placeholder="' + (ph || '') + '"></label>'; };
   setView('<div class="grid2"><div class="card"><h3>Datos de la funeraria</h3><div class="form">' +
-    '<label class="full">Nombre<input id="cfg_nombre" value="' + esc(c.nombre) + '"></label>' + f('ruc', 'RUC', 'J0310000000000') + f('telefono', 'Teléfono') +
+    '<label class="full">Nombre<input id="cfg_nombre" value="' + esc(c.nombre) + '"></label>' + f('ruc', 'RUC', 'J0310000000000') + f('telefono', 'Teléfono') + f('whatsapp', 'WhatsApp de la funeraria', '50583847460') + '<label></label>' +
     '<label class="full">Dirección<input id="cfg_direccion" value="' + esc(c.direccion) + '"></label>' + f('email', 'Correo') + f('lema', 'Lema') +
     '</div></div><div class="card"><h3>Facturación</h3><div class="form">' +
     f('moneda', 'Moneda', 'C$') + '<label></label>' +
@@ -1830,12 +1831,12 @@ function view_config() {
     '<div class="card"><h3>Impresión</h3><p class="muted">Facturas y recibos se imprimen en <b>hoja carta</b>: original y copia en la misma hoja, con el logo de la funeraria. También se pueden enviar como imagen por WhatsApp.</p></div>' +
     '<div class="card"><h3>WhatsApp</h3><div class="form">' + f('codigoPais', 'Código de país', '505') + '<label></label>' +
       tpl('msgAtraso', 'Mensaje de cuota atrasada') + tpl('msgMensual', 'Mensaje del recordatorio mensual') + tpl('msgRecibo', 'Mensaje de recibo de abono') + tpl('msgFactura', 'Mensaje de factura') +
-      '</div><p class="muted">Variables: {cliente} {funeraria} {plan} {descripcion} {cuotas} {atraso} {saldo} {cuota} {dia} {estado} {numero} {monto}</p></div>' +
+      '</div><p class="muted">Variables: {cliente} {funeraria} {plan} {descripcion} {cuotas} {atraso} {saldo} {cuota} {dia} {estado} {numero} {monto} {whatsapp}</p></div>' +
     '<div class="card"><h3>Respaldos</h3><p class="muted">Cada domingo se guarda una copia de la hoja en la carpeta “Respaldos Funeraria La Popular” de Google Drive (se conservan las últimas 12).</p><button class="btn light" onclick="respaldoAhora()">Hacer respaldo ahora</button></div></div>' +
     '<button class="btn gold" onclick="saveConfig()">Guardar configuración</button>');
 }
 async function saveConfig() {
-  var keys = ['nombre', 'ruc', 'direccion', 'telefono', 'email', 'lema', 'autorizacionDGI', 'moneda', 'incluyeAtaud', 'carrozas', 'validezCotizacion', 'pieFactura',
+  var keys = ['nombre', 'ruc', 'direccion', 'telefono', 'whatsapp', 'email', 'lema', 'autorizacionDGI', 'moneda', 'incluyeAtaud', 'carrozas', 'validezCotizacion', 'pieFactura',
     'codigoPais', 'msgAtraso', 'msgMensual', 'msgRecibo', 'msgFactura'];
   var p = {}; keys.forEach(function (k) { p[k] = val('cfg_' + k); });
   await act('saveConfig', p, 'Configuración guardada').catch(function () {});
@@ -1924,6 +1925,7 @@ function sucOrden() {
   var su = (S.data.sucursales || []).filter(function (x) { return x.activo; });
   return su.sort(function (a, b) { return (/Chinandega|Casa matriz/.test(a.nombre) ? -1 : 0) - (/Chinandega|Casa matriz/.test(b.nombre) ? -1 : 0); });
 }
+function waBonito(n) { var d = String(n || '').replace(/\D/g, '').slice(-8); return d.length === 8 ? d.slice(0, 4) + '-' + d.slice(4) : n; }
 function docHead(titulo, numero, fecha, etiqueta, sucId) {
   var c = S.data.config;
   var lineas = sucOrden().map(function (x) {
@@ -1931,7 +1933,7 @@ function docHead(titulo, numero, fecha, etiqueta, sucId) {
   }).join('');
   return '<div class="dh"><img class="dh-logo" src="' + EMBLEMA_IMG + '" alt="">' +
     '<div class="dh-c"><div class="dh-name">' + esc(c.nombre || 'Funeraria La Popular') + '</div>' + (c.lema ? '<div class="dh-lema">' + esc(c.lema) + '</div>' : '') +
-    '<div class="dh-info">' + lineas + (c.ruc ? '<div><b>RUC:</b> ' + esc(c.ruc) + '</div>' : '') + '</div></div>' +
+    '<div class="dh-info">' + lineas + (c.ruc || c.whatsapp ? '<div>' + (c.ruc ? '<b>RUC:</b> ' + esc(c.ruc) : '') + (c.ruc && c.whatsapp ? ' · ' : '') + (c.whatsapp ? '<span class="dh-wa"><svg viewBox="0 0 24 24" width="10" height="10" fill="#25a35a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> <b>WhatsApp:</b> ' + esc(waBonito(c.whatsapp)) + '</span>' : '') + '</div>' : '') + '</div></div>' +
     '<div class="dh-r"><div class="dh-t">' + titulo + '</div><div class="dh-n">N.º ' + esc(numero) + '</div><div>Fecha: ' + fdate(fecha) + '</div>' + (etiqueta ? '<div class="dh-tag">' + etiqueta + '</div>' : '') + '</div></div>';
 }
 function wm() { return '<img class="wm" src="' + LOGO_IMG + '" alt="">'; }
