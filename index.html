@@ -987,7 +987,7 @@ function docForm(tipo, id, clienteId) {
     '<label class="full">Cliente <div style="display:flex;gap:6px"><select id="d_cli" class="ts" style="flex:1" onchange="docCliente()">' + clienteOpts(src ? src.clienteId : clienteId, esF) + '</select><button class="btn sm light" type="button" onclick="clienteForm(null,\'' + tipo + '\')">＋ Nuevo</button></div></label>' +
     (esF ? '<label>Nombre en factura (si es de contado)<input id="d_nom" placeholder="Cliente de contado"></label><label>RUC / cédula del cliente<input id="d_ruc"></label>' +
       '<label>Tipo<select id="d_tipo"><option>Contado</option><option>Crédito</option></select></label><label>Forma de pago<select id="d_met"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Cheque</option></select></label>'
-      : '<label>Válida hasta<input id="d_valid" type="date" value="' + (src ? src.validoHasta : '') + '"></label><label></label>') +
+      : '<label>Válida hasta<input id="d_valid" type="date" value="' + (src ? src.validoHasta : (function () { var d = new Date(); d.setDate(d.getDate() + (n2(S.data.config.validezCotizacion) || 8)); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })()) + '"></label><label></label>') +
     '</div><h4 style="margin:16px 0 6px">Detalle</h4><div class="tbl-wrap"><table class="items"><tr><th style="width:42%">Producto / servicio</th><th>Cant.</th><th>Precio</th><th>Descuento</th><th class="num">Importe</th><th></th></tr><tbody id="d_items"></tbody></table></div>' +
     '<button class="btn sm light" onclick="docAdd()">＋ Agregar línea</button>' +
     '<div class="carroza"><label class="chk"><input type="checkbox" id="d_fuera" onchange="carrozaToggle()"' + (carro ? ' checked' : '') + '> Servicio fuera de Chinandega (la carroza tiene costo)</label>' +
@@ -1401,7 +1401,7 @@ function view_config() {
     '</div></div><div class="card"><h3>Facturación</h3><div class="form">' +
     f('moneda', 'Moneda', 'C$') + '<label></label>' +
     '<label class="full">Número de autorización DGI (si aplica)<input id="cfg_autorizacionDGI" value="' + esc(c.autorizacionDGI) + '" placeholder="Se imprime al pie de la factura"></label>' +
-    f('validezCotizacion', 'Validez de cotización (días)', '15', 'number') + '<label></label>' +
+    f('validezCotizacion', 'Validez de cotización (días)', '8', 'number') + '<label></label>' +
     '<label class="full">Pie de factura<input id="cfg_pieFactura" value="' + esc(c.pieFactura) + '"></label>' +
     '</div><p class="muted">La serie y la numeración de facturas se manejan por sucursal (abajo).</p></div>' +
     '<div class="card" style="grid-column:1/-1"><h3>Sucursales</h3><p class="muted">Una sola bodega: el inventario es compartido. Cada sucursal tiene su propia serie y numeración de facturas, recibos y cotizaciones, y su dirección sale en el ticket.</p>' +
