@@ -2,7 +2,7 @@
    - La interfaz se guarda para que abra aunque no haya internet (modo de solo consulta).
    - Librerías, letras y fotos del catálogo se guardan al usarlas.
    - Los datos y las operaciones van siempre en vivo a la API (nunca se guardan aquí). */
-const CACHE = 'lapopular-v6';
+const CACHE = 'lapopular-v7';
 const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon.png?v=2', './icon-192.png?v=2'];
 const LIBS = [
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
@@ -16,7 +16,7 @@ const GUARDAR = /^(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
-    await c.addAll(SHELL);
+    await c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })));
     await Promise.all(LIBS.map(u => fetch(u, { mode: 'no-cors' }).then(r => c.put(u, r)).catch(() => {})));
   }).then(() => self.skipWaiting()));
 });
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin === location.origin) {
     // Interfaz: primero la red (para tener siempre la última versión), si no hay internet la copia guardada.
-    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(k => k.put(e.request, c)); return r; })
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(CACHE).then(k => k.put(e.request, c)); return r; })
       .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
     return;
   }
