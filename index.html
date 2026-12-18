@@ -822,6 +822,10 @@ function esCobrador() { return S.user && S.user.rol === 'Cobrador'; }
 function cobradores() { return (S.data.usuarios || []).filter(function (u) { return u.rol === 'Cobrador' && u.activo; }); }
 function zonas() { var z = {}; S.data.clientes.forEach(function (c) { if (c.zona) z[c.zona] = 1; }); return Object.keys(z).sort(); }
 function isAdmin() { return S.user && S.user.rol === 'Administrador'; }
+function listaCfg(k, def) { var v = String((S.data && S.data.config[k]) || '').split(',').map(function (x) { return x.trim(); }).filter(String); return v.length ? v : def; }
+function categorias() { var c = listaCfg('categorias', ['Ataúd', 'Urna', 'Servicio', 'Arreglo floral', 'Otro']); if (c.indexOf('Ataúd') < 0) c.unshift('Ataúd'); return c; }
+function pagoOpts() { return listaCfg('formasPago', ['Efectivo', 'Transferencia', 'Tarjeta', 'Cheque']).map(function (x) { return '<option>' + esc(x) + '</option>'; }).join(''); }
+function textoCfg(k, def) { var v = S.data && S.data.config[k]; return v ? String(v) : def; }
 function incluyeAtaud() { return (S.data && S.data.config.incluyeAtaud) || 'acompañamiento, carroza fúnebre y sillas'; }
 function esAtaud(p) { return p && p.categoria === 'Ataúd'; }
 function byId(list, id) { return (S.data[list] || []).find(function (x) { return x.id === id; }); }
@@ -989,7 +993,7 @@ function view_inventario() {
   setActions('<button class="btn light" onclick="kardex()">Movimientos</button> <button class="btn gold" onclick="productoForm()">＋ Nuevo producto</button>');
   var q = filtro('inv'), cat = S.filtros.invCat || '';
   var rows = S.data.productos.filter(function (p) { return p.activo && match(p, q) && (!cat || p.categoria === cat); });
-  var cats = ['Ataúd', 'Urna', 'Servicio', 'Arreglo floral', 'Otro'];
+  var cats = categorias();
   var h = '<div class="card"><div class="toolbar">' + searchBox('inv', 'Buscar producto…') +
     '<select onchange="S.filtros.invCat=this.value;render()"><option value="">Todas las categorías</option>' + cats.map(function (c) { return '<option' + (c === cat ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>';
   h += '<div class="tbl-wrap"><table><tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="num">Precio</th><th class="num">Costo</th><th class="num">Stock</th><th class="num">Apartados</th><th></th></tr>';
@@ -1007,7 +1011,7 @@ function view_inventario() {
 }
 function productoForm(id) {
   var p = id ? byId('productos', id) : { categoria: 'Ataúd', minimo: 1, descTipo: '%' };
-  var cats = ['Ataúd', 'Urna', 'Servicio', 'Arreglo floral', 'Otro'];
+  var cats = categorias();
   COMBO = comboComps(p).map(function (c) { return { productoId: c.productoId, cantidad: c.cantidad }; });
   if (!COMBO.length) COMBO = [{ productoId: '', cantidad: 1 }];
   modal(id ? 'Editar producto' : 'Nuevo producto',
@@ -1141,7 +1145,7 @@ function docForm(tipo, id, clienteId) {
   var h = '<div class="form">' +
     '<label class="full">Cliente <div style="display:flex;gap:6px"><select id="d_cli" class="ts" style="flex:1" onchange="docCliente()">' + clienteOpts(src ? src.clienteId : clienteId, esF) + '</select><button class="btn sm light" type="button" onclick="clienteForm(null,\'' + tipo + '\')">＋ Nuevo</button></div></label>' +
     (esF ? '<label>Nombre en factura (si es de contado)<input id="d_nom" placeholder="Cliente de contado"></label><label>RUC / cédula del cliente<input id="d_ruc"></label>' +
-      '<label>Tipo<select id="d_tipo"><option>Contado</option><option>Crédito</option></select></label><label>Forma de pago<select id="d_met"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Cheque</option></select></label>'
+      '<label>Tipo<select id="d_tipo"><option>Contado</option><option>Crédito</option></select></label><label>Forma de pago<select id="d_met">' + pagoOpts() + '</select></label>'
       : '<label>Válida hasta<input id="d_valid" type="date" value="' + (src ? src.validoHasta : (function () { var d = new Date(); d.setDate(d.getDate() + (n2(S.data.config.validezCotizacion) || 8)); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })()) + '"></label><label></label>') +
     '</div><h4 style="margin:16px 0 6px">Detalle</h4><div class="tbl-wrap"><table class="items"><tr><th style="width:42%">Producto / servicio</th><th>Cant.</th><th>Precio</th><th>Descuento</th><th class="num">Importe</th><th></th></tr><tbody id="d_items"></tbody></table></div>' +
     '<button class="btn sm light" onclick="docAdd()">＋ Agregar línea</button>' +
@@ -1261,7 +1265,7 @@ function cotEstado(id) {
 function cotFacturar(id) {
   var q = byId('cotizaciones', id), c = byId('clientes', q.clienteId);
   modal('Facturar ' + esc(q.numero), '<p>Se emitirá una factura por <b>' + money(q.total) + '</b> a nombre de <b>' + esc(q.clienteNombre || 'Cliente de contado') + '</b> y se descontará el inventario.</p>' +
-    '<div class="form"><label>RUC / cédula<input id="cf_ruc" value="' + esc(c ? c.cedula : '') + '"></label><label>Tipo<select id="cf_tipo"><option>Contado</option><option>Crédito</option></select></label><label>Forma de pago<select id="cf_met"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Cheque</option></select></label></div>',
+    '<div class="form"><label>RUC / cédula<input id="cf_ruc" value="' + esc(c ? c.cedula : '') + '"></label><label>Tipo<select id="cf_tipo"><option>Contado</option><option>Crédito</option></select></label><label>Forma de pago<select id="cf_met">' + pagoOpts() + '</select></label></div>',
     '<button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn gold" onclick="doCotFact(\'' + id + '\')">Emitir factura</button>');
 }
 async function doCotFact(id) {
@@ -1322,7 +1326,7 @@ function reservaForm(clienteId) {
     '<label class="full">Beneficiario (para quién es, si es otra persona)<input id="r_ben" placeholder="Opcional"></label>' +
     '<label class="full">Ataúd o servicio<select id="r_prod" class="ts" onchange="var p=byId(\'productos\',this.value);if(p)document.getElementById(\'r_precio\').value=p.precio;resVence()">' + productoOpts('') + '</select></label>' +
     '<label>Monto pagado<input id="r_precio" type="number" step="0.01"></label>' +
-    '<label>Forma de pago<select id="r_met"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Cheque</option></select></label>' +
+    '<label>Forma de pago<select id="r_met">' + pagoOpts() + '</select></label>' +
     '<label>RUC / cédula para la factura<input id="r_ruc"></label>' +
     '<label class="full">Notas<input id="r_not" placeholder="Ej. color preferido, condiciones…"></label></div>' +
     '<p class="hint" id="r_info"></p>',
@@ -1388,7 +1392,7 @@ function planForm(clienteId) {
     '<label>Plazo (meses)<input id="l_plazo" type="number" min="1" value="12" oninput="planCalc()"></label>' +
     '<label>Día de pago<input id="l_dia" type="number" min="1" max="31" value="' + new Date().getDate() + '"></label>' +
     '<label>Primer pago hoy (opcional)<input id="l_prima" type="number" step="0.01" value="0"></label>' +
-    '<label>Forma de pago<select id="l_met"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></label>' +
+    '<label>Forma de pago<select id="l_met">' + pagoOpts() + '</select></label>' +
     '<label>Notas<input id="l_not"></label>' +
     '<label class="full">Cobrador asignado (opcional)<select id="l_cob"><option value="">— Sin cobrador (pagan en la funeraria) —</option>' + cobradores().map(function (u) { return '<option value="' + u.id + '">' + esc(u.nombre) + '</option>'; }).join('') + '</select></label>' +
     '</div><p class="hint" id="l_info">Indique el valor y el plazo.</p>',
@@ -1412,7 +1416,7 @@ function abonoForm(id) {
   modal('Abonar a ' + esc(p.numero),
     '<p><b>' + esc(p.clienteNombre) + '</b> · ' + esc(p.descripcion) + '<br>Saldo: <b>' + money(p.saldo) + '</b> · Cuota: ' + money(p.cuota) + (i.cuotasAtraso ? ' · <span style="color:var(--bad)">Atraso: ' + money(i.atraso) + '</span>' : '') + '</p>' +
     '<div class="form"><label>Monto<input id="a_monto" type="number" step="0.01" value="' + Math.min(n2(p.saldo), Math.max(n2(p.cuota), i.atraso)).toFixed(2) + '"></label>' +
-    '<label>Forma de pago<select id="a_met"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></label>' +
+    '<label>Forma de pago<select id="a_met">' + pagoOpts() + '</select></label>' +
     '<label class="full">Notas<input id="a_not"></label></div>',
     '<button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn gold" onclick="saveAbono(\'' + id + '\')">Registrar abono</button>');
 }
@@ -1660,14 +1664,14 @@ function printOrden(id) {
     fila('Cementerio', o.cementerio) + fila('Salida', [fdate(o.fechaSalida), o.horaSalida].filter(String).join(' · ')) +
     fila('Carroza / chofer', [o.carroza, o.chofer].filter(String).join(' · ')) + fila('Fuera de Chinandega', o.fueraChinandega ? 'Sí' + (o.destino ? ' — ' + o.destino : '') : 'No') +
     fila('Factura', (byId('facturas', o.facturaId) || {}).numero) + fila('Notas', o.notas) + '</table>' +
-    '<p class="txt" style="margin-top:14px"><b>Lista de salida:</b> ☐ Ataúd &nbsp; ☐ Carroza &nbsp; ☐ Sillas &nbsp; ☐ Acompañamiento &nbsp; ☐ Arreglos</p>' +
+    '<p class="txt" style="margin-top:14px"><b>Lista de salida:</b> ' + listaCfg('listaSalida', ['Ataúd', 'Carroza', 'Sillas', 'Acompañamiento', 'Arreglos']).map(function (x) { return '☐ ' + esc(x); }).join(' &nbsp; ') + '</p>' +
     '<div class="firmas" style="margin-top:60px"><div>Responsable de la funeraria</div><div>Familiar</div></div></div>');
 }
 
 /* ======================= CATÁLOGO CON FOTOS ======================= */
 function view_catalogo() {
   var cat = S.filtros.catCat === undefined ? 'Ataúd' : S.filtros.catCat;
-  var cats = ['Ataúd', 'Urna', 'Arreglo floral', 'Servicio', 'Otro'];
+  var cats = categorias();
   var rows = S.data.productos.filter(function (p) { return p.activo && (!cat || p.categoria === cat); });
   var h = '<div class="toolbar"><select onchange="S.filtros.catCat=this.value;render()"><option value="">Todo el catálogo</option>' + cats.map(function (c) { return '<option' + (c === cat ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
     '<span class="muted">Toque una foto para verla en grande y enseñársela a la familia.</span></div><div class="catalogo">';
@@ -1926,6 +1930,14 @@ function view_config() {
     '</table><br><button class="btn light" onclick="sucursalForm()">＋ Nueva sucursal</button></div>' +
     '<div class="card"><h3>Paquete de ataúd</h3><div class="form"><label class="full">Todo ataúd incluye<input id="cfg_incluyeAtaud" value="' + esc(incluyeAtaud()) + '"></label><label class="full">Carrozas de la funeraria (separadas por coma)<input id="cfg_carrozas" value="' + esc(c.carrozas || 'Carroza 1') + '" placeholder="Ej. Carroza blanca, Carroza negra"></label></div>' +
     '<p class="muted">Cada ataúd se vende como un solo paquete. Este texto sale junto al nombre del ataúd en facturas, cotizaciones y planes.</p></div>' +
+    '<div class="card"><h3>Listas del sistema</h3><p class="muted">Separe cada opción con una coma.</p><div class="form">' +
+      '<label class="full">Categorías de productos<input id="cfg_categorias" value="' + esc(categorias().join(', ')) + '"></label>' +
+      '<label class="full">Formas de pago<input id="cfg_formasPago" value="' + esc(listaCfg('formasPago', ['Efectivo', 'Transferencia', 'Tarjeta', 'Cheque']).join(', ')) + '"></label>' +
+      '<label class="full">Lista de salida en la orden de servicio<input id="cfg_listaSalida" value="' + esc(listaCfg('listaSalida', ['Ataúd', 'Carroza', 'Sillas', 'Acompañamiento', 'Arreglos']).join(', ')) + '"></label></div></div>' +
+    '<div class="card"><h3>Textos de los documentos</h3><div class="form">' +
+      '<label class="full">Pie de la cotización<input id="cfg_pieCotizacion" value="' + esc(textoCfg('pieCotizacion', 'Precios sujetos a disponibilidad. Este documento no es una factura.')) + '"></label>' +
+      '<label class="full">Nota en la constancia de pago adelantado<textarea id="cfg_notaConstancia" rows="2">' + esc(textoCfg('notaConstancia', 'Si el modelo no estuviera disponible, se entregará uno de calidad y valor equivalente.')) + '</textarea></label></div>' +
+      '<p class="muted">El pie de factura se cambia en la tarjeta Facturación.</p></div>' +
     '<div class="card"><h3>Impresión</h3><p class="muted">Facturas y recibos se imprimen en <b>hoja carta</b>: original y copia en la misma hoja, con el logo de la funeraria. También se pueden enviar como imagen por WhatsApp.</p></div>' +
     '<div class="card"><h3>WhatsApp</h3><div class="form">' + f('codigoPais', 'Código de país', '505') + '<label></label>' +
       tpl('msgAtraso', 'Mensaje de cuota atrasada') + tpl('msgMensual', 'Mensaje del recordatorio mensual') + tpl('msgRecibo', 'Mensaje de recibo de abono') + tpl('msgFactura', 'Mensaje de factura') +
@@ -1934,7 +1946,7 @@ function view_config() {
     '<button class="btn gold" onclick="saveConfig()">Guardar configuración</button>');
 }
 async function saveConfig() {
-  var keys = ['nombre', 'ruc', 'direccion', 'telefono', 'whatsapp', 'email', 'lema', 'autorizacionDGI', 'moneda', 'incluyeAtaud', 'carrozas', 'validezCotizacion', 'pieFactura',
+  var keys = ['nombre', 'ruc', 'direccion', 'telefono', 'whatsapp', 'email', 'lema', 'autorizacionDGI', 'moneda', 'incluyeAtaud', 'carrozas', 'validezCotizacion', 'pieFactura', 'categorias', 'formasPago', 'listaSalida', 'pieCotizacion', 'notaConstancia',
     'codigoPais', 'msgAtraso', 'msgMensual', 'msgRecibo', 'msgFactura'];
   var p = {}; keys.forEach(function (k) { p[k] = val('cfg_' + k); });
   await act('saveConfig', p, 'Configuración guardada').catch(function () {});
@@ -2091,7 +2103,7 @@ function printCotizacion(id) {
   doPrint('<div class="full">' + wm() + docHead('COTIZACIÓN', q.numero, q.fecha, '', q.sucursalId) +
     '<div class="box2"><div><b>Cliente:</b> ' + esc(q.clienteNombre || '—') + '</div><div><b>Válida hasta:</b> ' + fdate(q.validoHasta) + '</div></div>' +
     itemsTable(items) + '<div class="row2"><div class="son">' + (q.notas ? '<b>Notas:</b> ' + esc(q.notas) : '') + '</div>' + totBox(q) + '</div>' +
-    '<div class="pie">Precios sujetos a disponibilidad. Este documento no es una factura.</div></div>');
+    '<div class="pie">' + esc(textoCfg('pieCotizacion', 'Precios sujetos a disponibilidad. Este documento no es una factura.')) + '</div></div>');
 }
 function printReserva(id) {
   var r = byId('reservas', id), f = byId('facturas', r.facturaId), cli = byId('clientes', r.clienteId);
@@ -2099,7 +2111,7 @@ function printReserva(id) {
     '<div class="box2"><div><b>Titular:</b> ' + esc(r.clienteNombre) + (cli && cli.cedula ? '<br><b>Cédula:</b> ' + esc(cli.cedula) : '') + '</div><div>' + (cli && cli.telefono ? '<b>Tel:</b> ' + esc(cli.telefono) + '<br>' : '') + (r.beneficiario ? '<b>Beneficiario:</b> ' + esc(r.beneficiario) : '') + '</div></div>' +
     '<p class="txt">Hacemos constar que el titular ha pagado por adelantado la suma de <b>' + money(r.precio) + '</b> (' + numeroALetras(r.precio) + ') correspondiente a:</p>' +
     '<div class="big-item">' + esc(r.productoNombre) + '</div>' +
-    '<p class="txt">El titular o su beneficiario podrá retirar este artículo o servicio <b>sin costo adicional</b> en cualquier momento, <b>sin fecha de vencimiento</b>, presentando esta constancia y su cédula. Si el modelo no estuviera disponible, se entregará uno de calidad y valor equivalente.</p>' +
+    '<p class="txt">El titular o su beneficiario podrá retirar este artículo o servicio <b>sin costo adicional</b> en cualquier momento, <b>sin fecha de vencimiento</b>, presentando esta constancia y su cédula. ' + esc(textoCfg('notaConstancia', 'Si el modelo no estuviera disponible, se entregará uno de calidad y valor equivalente.')) + '</p>' +
     (f ? '<p class="txt">Factura de respaldo: <b>' + esc(f.numero) + '</b></p>' : '') + (r.notas ? '<p class="txt"><b>Notas:</b> ' + esc(r.notas) + '</p>' : '') +
     '<p class="txt"><b>Estado:</b> ' + esc(reservaEstado(r)) + (r.fechaEntrega ? ' (entregado el ' + fdate(r.fechaEntrega) + ')' : '') + '</p>' +
     '<div class="firmas" style="margin-top:70px"><div>Por la funeraria</div><div>Titular</div></div></div>');
