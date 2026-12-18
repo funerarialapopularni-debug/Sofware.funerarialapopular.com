@@ -303,7 +303,7 @@ aside{background:var(--pri) var(--grain);color:#e9dfc4;box-shadow:inset -1px 0 0
 .brand b{font-size:16px;color:#f3e7c6;line-height:1.15}
 .brand small{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold2)}
 nav{padding:14px 10px}
-nav a{border-radius:3px;color:#d6ccb0;padding:10px 12px;font-size:14.5px;position:relative;transition:background .15s,color .15s}
+nav a{border-radius:3px;color:#d6ccb0;padding:8px 12px;font-size:14px;position:relative;transition:background .15s,color .15s}
 nav a:hover{background:rgba(255,255,255,.05);color:#fff}
 nav a.act{background:linear-gradient(90deg,rgba(226,181,78,.2),rgba(226,181,78,.02));color:#fff;font-weight:700}
 nav a.act:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;background:var(--gold2);border-radius:2px}
@@ -375,6 +375,52 @@ tr:hover td{background:#fbf4e4}
 .carroza .row input{padding:8px 10px;border:1px solid #dccfb3;border-radius:3px;background:#fff}
 .carroza-tag{display:inline-block;background:#efe6d2;color:#6b5530;border-radius:3px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:6px}
 @media(max-width:800px){.top h2{font-size:28px}main{padding:18px 14px 60px}}
+
+/* Órdenes de servicio */
+.agenda-dia{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--pri);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--goldsoft)}
+.agenda-dia span{font-family:'Lato',sans-serif;font-size:12px;color:var(--mut);font-weight:400;margin-left:6px}
+.orden{display:flex;gap:16px;align-items:flex-start;padding:12px 4px;border-bottom:1px dashed var(--line)}
+.orden.cancel{opacity:.5}
+.orden .hora{min-width:70px;text-align:center;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--gold);line-height:1}
+.orden .hora small{display:block;font-family:'Lato',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.orden .det{flex:1;min-width:0}
+.orden .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.choque{margin-top:6px;background:#f8e3dc;color:#8f3324;border-left:3px solid var(--bad);padding:6px 10px;font-size:13px;font-weight:700}
+.form h4.sec{margin:8px 0 -4px;font-family:var(--serif);font-size:19px;color:var(--pri);border-bottom:1px dashed var(--line);padding-bottom:4px}
+/* Catálogo */
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.cat-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.cat-foto{aspect-ratio:4/3;background:#efe6d2;display:flex;align-items:center;justify-content:center;cursor:zoom-in;overflow:hidden}
+.cat-foto img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.cat-item:hover .cat-foto img{transform:scale(1.04)}
+.sin-foto{display:flex;flex-direction:column;align-items:center;gap:6px;color:#b8a77f;font-size:12px}
+.sin-foto svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.2}
+.cat-txt{padding:14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat-txt h4{margin:0;font-family:var(--serif);font-size:21px;color:var(--pri)}
+.cat-txt .inc{font-size:12px;color:var(--gold);font-weight:700}
+.pie-cat{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.pie-cat b{font-family:var(--serif);font-size:24px;color:var(--pri)}
+.visor{position:fixed;inset:0;background:rgba(8,15,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.visor img{max-width:100%;max-height:80vh;box-shadow:0 20px 60px rgba(0,0,0,.6);border:6px solid #fffcf5}
+.visor-txt{color:#f3e7c6;font-family:var(--serif);font-size:24px;margin-top:14px;text-align:center}
+.visor-txt span{font-size:16px;color:var(--gold2)}
+.foto-box{display:flex;gap:16px;align-items:center;background:#fffaf0;border:1px dashed #d9c48f;padding:12px;border-radius:3px}
+.foto-box .cat-foto{width:150px;flex-shrink:0;border-radius:3px}
+.foto-box p{margin:4px 0 10px}
+.mini-foto{width:38px;height:30px;object-fit:cover;border-radius:2px;vertical-align:middle;margin-right:8px;cursor:zoom-in;border:1px solid var(--line)}
+/* Caja */
+.cj-l{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cj-l b{font-variant-numeric:lining-nums}
+.cj-l.big b{font-family:var(--serif);font-size:26px;color:var(--pri)}
+.cj-l.tot{border-top:1px solid var(--gold);border-bottom:0;margin-top:4px;font-weight:700}
+.cj-l.tot b{font-family:var(--serif);font-size:24px}
+.cj-l.ok{color:var(--ok)} .cj-l.bad{color:var(--bad)}
+/* Impresos */
+.sheet .ficha{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.sheet .ficha th,.sheet .ficha td{border:1px solid #d9cfb5;padding:6px 8px;text-align:left;vertical-align:top}
+.sheet .ficha th{width:34%;background:#f7f2e6;font-weight:700}
+.sheet .ficha td.sec{background:#12291c;color:#f3e7c6;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:11px}
+@media(max-width:700px){.orden{flex-wrap:wrap}.orden .acts{width:100%;justify-content:flex-start}.foto-box{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -717,19 +763,23 @@ function apartados(prodId) { return S.data.reservas.filter(function (r) { return
 /* ======================= NAVEGACIÓN ======================= */
 var VIEWS = {
   inicio:       { t: 'Inicio', ic: '🏠', s: 'Resumen del negocio' },
+  servicios:    { t: 'Órdenes de servicio', ic: '', s: 'Velas, sepelios y agenda de carrozas' },
+  catalogo:     { t: 'Catálogo', ic: '', s: 'Ataúdes con foto para enseñar a la familia' },
   inventario:   { t: 'Inventario', ic: '⚱️', s: 'Ataúdes, servicios y artículos' },
   clientes:     { t: 'Clientes', ic: '👥', s: 'Familias y contratantes' },
   cotizaciones: { t: 'Cotizaciones', ic: '📝', s: 'Proformas para clientes' },
   facturas:     { t: 'Facturas', ic: '🧾', s: 'Ventas facturadas' },
+  caja:         { t: 'Cierre de caja', ic: '', s: 'Cuadre diario de efectivo por sucursal' },
   reservas:     { t: 'Pagos adelantados', ic: '🔖', s: 'Ataúdes pagados por adelantado y reservados' },
   planes:       { t: 'Planes mensuales', ic: '📅', s: 'Reservas pagadas en cuotas' },
   recordatorios:{ t: 'Recordatorios', ic: '💬', s: 'Avisos por WhatsApp a clientes' },
   cobros:       { t: 'Cobros en ruta', ic: '🛵', s: 'Cuotas por cobrar casa por casa' },
+  reportes:     { t: 'Reportes', ic: '', s: 'Ventas, ganancia y cobros del mes', admin: true },
   config:       { t: 'Configuración', ic: '⚙️', s: 'Datos de la funeraria y facturación', admin: true },
   usuarios:     { t: 'Usuarios', ic: '🔐', s: 'Quién puede entrar al sistema', admin: true },
   bitacora:     { t: 'Bitácora', ic: '📜', s: 'Registro de quién hizo cada cosa', admin: true }
 };
-var NAV_SVG = {inicio:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',inventario:'<path d="M9 2h6l4 6-3 14H8L5 8z"/><path d="M12 7v7M9.5 9.5h5"/>',clientes:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.3c.5-.2 1-.3 1.5-.3 2.6 0 4.5 2 4.5 5"/>',cotizaciones:'<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h8M9 16h5"/>',facturas:'<path d="M5 2h14v20l-2.3-1.6L14.3 22 12 20.4 9.7 22l-2.4-1.6L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/>',reservas:'<path d="M6 2h12v20l-6-4.5L6 22z"/>',planes:'<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/>',recordatorios:'<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',cobros:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',config:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',usuarios:'<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',bitacora:'<path d="M2 5h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2zM22 5h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z"/>'};
+var NAV_SVG = {servicios:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v2h6V3M8.5 10h7M8.5 14h7M8.5 18h4"/>',catalogo:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>',caja:'<rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 10h18"/><circle cx="12" cy="14.5" r="2"/><path d="M7 3h10"/>',reportes:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',inicio:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',inventario:'<path d="M9 2h6l4 6-3 14H8L5 8z"/><path d="M12 7v7M9.5 9.5h5"/>',clientes:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.3c.5-.2 1-.3 1.5-.3 2.6 0 4.5 2 4.5 5"/>',cotizaciones:'<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h8M9 16h5"/>',facturas:'<path d="M5 2h14v20l-2.3-1.6L14.3 22 12 20.4 9.7 22l-2.4-1.6L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/>',reservas:'<path d="M6 2h12v20l-6-4.5L6 22z"/>',planes:'<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 2.5v5M16 2.5v5"/>',recordatorios:'<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/>',cobros:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',config:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',usuarios:'<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',bitacora:'<path d="M2 5h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2zM22 5h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z"/>'};
 function navIc(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (NAV_SVG[k] || '') + '</svg>'; }
 function go(v) { S.view = v; document.getElementById('side').classList.remove('open'); render(); window.scrollTo(0, 0); }
 function render() {
@@ -787,6 +837,12 @@ function view_inicio() {
     kpi('Stock bajo', bajo.length, 'Productos por reponer', 'inventario') +
     '</div><div class="grid2">';
 
+  var prox = (d.servicios || []).filter(function (o) { return (o.estado === 'Programado' || o.estado === 'En curso') && o.fechaSalida && o.fechaSalida >= hoy && enSuc(o); })
+    .sort(function (a, b) { return a.fechaSalida.localeCompare(b.fechaSalida) || String(a.horaSalida).localeCompare(String(b.horaSalida)); }).slice(0, 5);
+  h = h.replace('<div class="grid2">', '<div class="card"><h3>Próximos servicios</h3>' + (prox.length ? prox.map(function (o) {
+    var ch = choqueCarroza(o);
+    return '<div class="list-item"><div><b>' + esc(o.fallecido) + '</b><div class="muted">' + esc(fechaLarga(o.fechaSalida)) + (o.horaSalida ? ' · ' + esc(o.horaSalida) : '') + (o.cementerio ? ' · ' + esc(o.cementerio) : '') + ' · ' + esc(o.carroza || 'sin carroza') + '</div>' + (ch ? '<div class="choque">⚠ Choca con ' + esc(ch.numero) + '</div>' : '') + '</div><div>' + badge(o.estado) + ' <button class="btn sm light" onclick="printOrden(\'' + o.id + '\')">🖨</button></div></div>';
+  }).join('') + '<div style="margin-top:10px"><button class="btn sm light" onclick="go(\'servicios\')">Ver agenda completa</button></div>' : '<div class="empty">No hay servicios programados</div>') + '</div><div class="grid2">');
   h += '<div class="card"><h3>Planes con cuotas atrasadas</h3>' + (atrasados.length ? atrasados.map(function (p) {
     var i = planInfo(p);
     return '<div class="list-item"><div><b>' + esc(p.clienteNombre) + '</b><div class="muted">' + esc(p.numero) + ' · ' + esc(p.descripcion) + '</div></div><div style="text-align:right">' + badge(i.cuotasAtraso + ' cuota(s)') + '<div class="muted">' + money(i.atraso) + '</div><button class="btn sm wa" onclick="waAtraso(\'' + p.id + '\')">💬</button> <button class="btn sm gold" onclick="abonoForm(\'' + p.id + '\')">Abonar</button></div></div>';
@@ -844,7 +900,7 @@ function view_inventario() {
     var ci = p.categoria === 'Combo' ? comboInfo(p) : null;
     var dtag = '';
     var st = ci ? (ci.disp === null ? '<span class="muted">Solo servicios</span>' : (ci.disp <= 0 ? badge('Agotado') : '<span class="muted">alcanza para</span> <b>' + ci.disp + '</b>')) : p.esServicio ? '<span class="muted">Servicio</span>' : (n2(p.stock) <= 0 ? badge('Agotado') + ' ' : (n2(p.stock) <= n2(p.minimo) ? badge('Stock bajo') + ' ' : '')) + (p.esServicio ? '' : '<b>' + p.stock + '</b>');
-    h += '<tr><td>' + esc(p.codigo) + '</td><td><b>' + esc(p.nombre) + '</b>' + (ci ? '<span class="combo-tag">COMBO</span>' : '') + dtag + '<div class="muted">' + (ci ? ci.comps.map(function (c) { return c.cantidad + '× ' + esc(c.nombre); }).join(' + ') + (ci.ahorro ? ' · <b style="color:var(--ok)">ahorra ' + money(ci.ahorro) + '</b>' : '') : esc(p.descripcion) + (esAtaud(p) ? '<div style="color:var(--gold);font-size:12px">✓ Incluye ' + esc(incluyeAtaud()) + '</div>' : '')) + '</div></td><td>' + esc(p.categoria) + '</td><td class="num">' + money(p.precio) + '</td><td class="num muted">' + money(p.costo) + '</td><td class="num">' + st + '</td><td class="num">' + (ap ? badge(ap + ' reservado(s)') : '—') + '</td><td class="acts">' +
+    h += '<tr><td>' + esc(p.codigo) + '</td><td>' + (p.foto ? '<img class="mini-foto" src="' + esc(p.foto) + '=w120" alt="" onclick="verFoto(\'' + p.id + '\')">' : '') + '<b>' + esc(p.nombre) + '</b>' + (ci ? '<span class="combo-tag">COMBO</span>' : '') + dtag + '<div class="muted">' + (ci ? ci.comps.map(function (c) { return c.cantidad + '× ' + esc(c.nombre); }).join(' + ') + (ci.ahorro ? ' · <b style="color:var(--ok)">ahorra ' + money(ci.ahorro) + '</b>' : '') : esc(p.descripcion) + (esAtaud(p) ? '<div style="color:var(--gold);font-size:12px">✓ Incluye ' + esc(incluyeAtaud()) + '</div>' : '')) + '</div></td><td>' + esc(p.categoria) + '</td><td class="num">' + money(p.precio) + '</td><td class="num muted">' + money(p.costo) + '</td><td class="num">' + st + '</td><td class="num">' + (ap ? badge(ap + ' reservado(s)') : '—') + '</td><td class="acts">' +
       (p.esServicio || !isAdmin() ? '' : '<button class="btn sm light" onclick="stockForm(\'' + p.id + '\')">± Stock</button>') +
       '<button class="btn sm light" onclick="productoForm(\'' + p.id + '\')">Editar</button></td></tr>';
   });
@@ -867,7 +923,7 @@ function productoForm(id) {
     '<label class="full">Descripción<input id="p_desc" value="' + esc(p.descripcion) + '" placeholder="Material, color, medidas…"></label>' +
     '<label class="chk full" id="p_servWrap"><input type="checkbox" id="p_serv"' + (p.esServicio ? ' checked' : '') + '> Es un servicio (no lleva inventario: velación, traslado, preparación…)</label>' +
     '<div id="p_comboBox" style="display:none"><div id="p_comps"></div><p id="p_comboInfo"></p></div>' +
-    '<p class="hint full" id="p_incl"></p>' +
+    '<p class="hint full" id="p_incl"></p>' + fotoBox(id ? p : null) +
     '</div>',
     (id && isAdmin() ? '<button class="btn bad" onclick="delProducto(\'' + id + '\')">Eliminar</button>' : '') +
     '<button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProducto(\'' + (id || '') + '\')">Guardar</button>');
@@ -1129,7 +1185,7 @@ function view_facturas() {
   if (!rows.length) h += '<tr><td colspan="8" class="empty">Sin facturas</td></tr>';
   rows.forEach(function (x) {
     h += '<tr><td><b>' + esc(x.numero) + '</b></td><td>' + fdate(x.fecha) + '</td>' + (ms ? '<td>' + esc(nombreSuc(x.sucursalId)) + '</td>' : '') + '<td>' + esc(x.clienteNombre) + '</td><td class="muted">' + esc(x.origen) + '</td><td>' + esc(x.tipo) + '</td><td class="num"><b>' + money(x.total) + '</b>' + (carrozaDe(x) ? '<div><span class="carroza-tag" title="Cargo interno de carroza, incluido en el precio">carroza ' + money(carrozaDe(x)) + '</span></div>' : '') + '</td><td>' + badge(x.estado) + '</td><td class="acts">' +
-      '<button class="btn sm light" title="Imprimir original y copia" onclick="printFactura(\'' + x.id + '\')">🖨</button><button class="btn sm light" title="Enviar imagen por WhatsApp" onclick="imagenFactura(\'' + x.id + '\')">📲</button>' +
+      '<button class="btn sm light" title="Crear orden de servicio" onclick="ordenForm(null,\'' + x.id + '\')">📋</button><button class="btn sm light" title="Imprimir original y copia" onclick="printFactura(\'' + x.id + '\')">🖨</button><button class="btn sm light" title="Enviar imagen por WhatsApp" onclick="imagenFactura(\'' + x.id + '\')">📲</button>' +
       (byId('clientes', x.clienteId) ? '<button class="btn sm wa" title="WhatsApp" onclick="waFactura(\'' + x.id + '\')">💬</button>' : '') +
       (x.estado !== 'Anulada' && isAdmin() ? '<button class="btn sm light" onclick="anularFactura(\'' + x.id + '\')">Anular</button>' : '') + '</td></tr>';
   });
@@ -1390,6 +1446,367 @@ function waProxima(planId) {
   enviarWa(c && c.telefono, msg, 'Aviso de cuota próxima', p.clienteNombre, p.numero);
 }
 
+/* ======================= ÓRDENES DE SERVICIO ======================= */
+function carrozasLista() { return String(S.data.config.carrozas || 'Carroza 1').split(',').map(function (x) { return x.trim(); }).filter(String); }
+function horaMin(h) { var m = String(h || '').match(/^(\d{1,2}):(\d{2})/); return m ? n2(m[1]) * 60 + n2(m[2]) : null; }
+function fechaLarga(f) {
+  if (!f) return 'Sin fecha de salida';
+  if (f === today()) return 'Hoy';
+  var d = new Date(f + 'T12:00:00'), m = new Date(); m.setDate(m.getDate() + 1);
+  if (f === m.getFullYear() + '-' + ('0' + (m.getMonth() + 1)).slice(-2) + '-' + ('0' + m.getDate()).slice(-2)) return 'Mañana';
+  var t = d.toLocaleDateString('es-NI', { weekday: 'long', day: 'numeric', month: 'long' });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+/** Otra orden activa con la misma carroza, el mismo día y a menos de 3 horas. */
+function choqueCarroza(o) {
+  if (!o.carroza || !o.fechaSalida || o.estado === 'Cancelado' || o.estado === 'Finalizado') return null;
+  var h = horaMin(o.horaSalida);
+  return (S.data.servicios || []).filter(function (x) {
+    if (x.id === o.id || x.carroza !== o.carroza || x.fechaSalida !== o.fechaSalida || x.estado === 'Cancelado' || x.estado === 'Finalizado') return false;
+    var hx = horaMin(x.horaSalida);
+    return h === null || hx === null || Math.abs(h - hx) < 180;
+  })[0] || null;
+}
+function view_servicios() {
+  setActions('<button class="btn gold" onclick="ordenForm()">＋ Nueva orden de servicio</button>');
+  var q = filtro('srv'), modo = S.filtros.srvModo || 'prox', hoy = today();
+  var rows = (S.data.servicios || []).filter(function (o) {
+    if (!match(o, q) || !enSuc(o)) return false;
+    if (modo === 'prox') return (o.estado === 'Programado' || o.estado === 'En curso') && (!o.fechaSalida || o.fechaSalida >= hoy);
+    return true;
+  }).sort(function (a, b) { return (a.fechaSalida || '9999') .localeCompare(b.fechaSalida || '9999') || String(a.horaSalida).localeCompare(String(b.horaSalida)); });
+  if (modo !== 'prox') rows.reverse();
+  var h = '<div class="card"><div class="toolbar">' + searchBox('srv', 'Buscar por fallecido, familia o número…') +
+    '<select onchange="S.filtros.srvModo=this.value;render()"><option value="prox"' + (modo === 'prox' ? ' selected' : '') + '>Próximos servicios</option><option value="todos"' + (modo !== 'prox' ? ' selected' : '') + '>Todos (historial)</option></select>' +
+    '<span class="muted" style="margin-left:auto">Carrozas: ' + carrozasLista().map(esc).join(', ') + '</span></div>';
+  if (!rows.length) h += '<div class="empty">' + (modo === 'prox' ? 'No hay servicios programados' : 'Todavía no hay órdenes de servicio') + '</div>';
+  var dia = null;
+  rows.forEach(function (o) {
+    if (o.fechaSalida !== dia) { dia = o.fechaSalida; h += '<div class="agenda-dia">' + esc(fechaLarga(dia)) + (dia ? ' <span>' + fdate(dia) + '</span>' : '') + '</div>'; }
+    var ch = choqueCarroza(o);
+    h += '<div class="orden' + (o.estado === 'Cancelado' ? ' cancel' : '') + '"><div class="hora">' + esc(o.horaSalida || '--:--') + '<small>salida</small></div>' +
+      '<div class="det"><b>' + esc(o.fallecido) + '</b> <span class="muted">' + esc(o.numero) + '</span> ' + badge(o.estado) +
+      '<div class="muted">' + (o.lugarVela ? 'Vela: ' + esc(o.lugarVela) + (o.horaVela ? ' (' + esc(o.horaVela) + ')' : '') + ' · ' : '') + (o.cementerio ? 'Cementerio: ' + esc(o.cementerio) : '') + '</div>' +
+      '<div class="muted">' + (o.carroza ? esc(o.carroza) : 'Sin carroza') + (o.chofer ? ' · ' + esc(o.chofer) : '') + (o.fueraChinandega ? ' · <b>Fuera de Chinandega</b>' + (o.destino ? ' (' + esc(o.destino) + ')' : '') : '') + (o.contacto ? ' · Familia: ' + esc(o.contacto) + (o.telefono ? ' ' + esc(o.telefono) : '') : '') + '</div>' +
+      (ch ? '<div class="choque">⚠ ' + esc(o.carroza) + ' también tiene la orden ' + esc(ch.numero) + ' (' + esc(ch.fallecido) + ') a las ' + esc(ch.horaSalida || '¿?') + '</div>' : '') + '</div>' +
+      '<div class="acts"><button class="btn sm light" title="Imprimir orden" onclick="printOrden(\'' + o.id + '\')">🖨</button>' +
+      (o.estado === 'Programado' ? '<button class="btn sm light" onclick="estadoOrden(\'' + o.id + '\',\'En curso\')">Iniciar</button>' : '') +
+      (o.estado === 'En curso' ? '<button class="btn sm ok" onclick="estadoOrden(\'' + o.id + '\',\'Finalizado\')">Finalizar</button>' : '') +
+      (o.estado !== 'Finalizado' && o.estado !== 'Cancelado' ? '<button class="btn sm light" onclick="ordenForm(\'' + o.id + '\')">Editar</button>' : '') + '</div></div>';
+  });
+  setView(h + '</div>');
+}
+function ordenForm(id, facturaId) {
+  var o = id ? byId('servicios', id) : { fechaSalida: today(), carroza: carrozasLista()[0] || '' };
+  if (!id && facturaId) {
+    var f = byId('facturas', facturaId), its = JSON.parse(f.items || '[]');
+    var at = its.filter(function (it) { return esAtaud(byId('productos', it.productoId)); })[0];
+    var cli = byId('clientes', f.clienteId);
+    Object.assign(o, { facturaId: f.id, clienteId: f.clienteId, contacto: f.clienteNombre, telefono: cli ? cli.telefono : '',
+      productoId: at ? at.productoId : '', fueraChinandega: !!(at && at.carroza), destino: at && at.destino ? at.destino : '' });
+  }
+  var ataudes = S.data.productos.filter(function (p) { return p.activo && esAtaud(p); });
+  var facts = S.data.facturas.filter(function (f) { return f.estado !== 'Anulada'; }).slice(-40).reverse();
+  var inp = function (k, l, t, ph, cls) { return '<label' + (cls ? ' class="' + cls + '"' : '') + '>' + l + '<input id="o_' + k + '" type="' + (t || 'text') + '" value="' + esc(o[k] || '') + '"' + (ph ? ' placeholder="' + ph + '"' : '') + ' oninput="ordenChoque()"></label>'; };
+  modal(id ? 'Orden ' + esc(o.numero) : 'Nueva orden de servicio',
+    '<div class="form">' +
+    '<h4 class="full sec">Datos del fallecido</h4>' + inp('fallecido', 'Nombre completo *', 'text', '', 'full') + inp('edad', 'Edad', 'number') + inp('fechaDeceso', 'Fecha de fallecimiento', 'date') +
+    '<h4 class="full sec">Familia</h4><label class="full">Cliente (quien contrata)<select id="o_cli" class="ts">' + clienteOpts(o.clienteId) + '</select></label>' +
+    inp('contacto', 'Familiar responsable') + inp('telefono', 'Teléfono del familiar', 'tel') +
+    '<h4 class="full sec">Servicio</h4><label>Ataúd<select id="o_prod"><option value="">— Sin especificar —</option>' + ataudes.map(function (p) { return '<option value="' + p.id + '"' + (p.id === o.productoId ? ' selected' : '') + '>' + esc(p.nombre) + '</option>'; }).join('') + '</select></label>' +
+    '<label>Factura (opcional)<select id="o_fac"><option value="">— Ninguna —</option>' + facts.map(function (f) { return '<option value="' + f.id + '"' + (f.id === o.facturaId ? ' selected' : '') + '>' + esc(f.numero + ' · ' + f.clienteNombre + ' · ' + money(f.total)) + '</option>'; }).join('') + '</select></label>' +
+    inp('lugarVela', 'Lugar de la vela', 'text', 'Dirección de la casa o sala', 'full') + inp('fechaVela', 'Fecha de vela', 'date') + inp('horaVela', 'Hora de vela', 'time') +
+    inp('cementerio', 'Cementerio', 'text', '', 'full') + inp('fechaSalida', 'Fecha de salida (sepelio)', 'date') + inp('horaSalida', 'Hora de salida', 'time') +
+    '<label>Carroza<select id="o_carroza" onchange="ordenChoque()">' + carrozasLista().map(function (c) { return '<option' + (c === o.carroza ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>' + inp('chofer', 'Chofer') +
+    '<label class="chk"><input type="checkbox" id="o_fuera"' + (o.fueraChinandega ? ' checked' : '') + '> Fuera de Chinandega</label>' + inp('destino', 'Lugar (si es fuera)') +
+    '<label class="full">Notas<textarea id="o_notas" rows="2">' + esc(o.notas || '') + '</textarea></label>' +
+    '<div class="full" id="o_choque"></div></div>',
+    (id && isAdmin() && o.estado !== 'Cancelado' ? '<button class="btn bad" onclick="estadoOrden(\'' + id + '\',\'Cancelado\')">Cancelar orden</button>' : '') +
+    '<button class="btn light" onclick="closeModal()">Cerrar</button><button class="btn gold" onclick="saveOrden(\'' + (id || '') + '\')">Guardar orden</button>', true);
+  ORDEN_ID = id || '';
+  ordenChoque();
+}
+var ORDEN_ID = '';
+function ordenChoque() {
+  var box = document.getElementById('o_choque'); if (!box) return;
+  var ch = choqueCarroza({ id: ORDEN_ID, carroza: val('o_carroza'), fechaSalida: val('o_fechaSalida'), horaSalida: val('o_horaSalida'), estado: 'Programado' });
+  box.innerHTML = ch ? '<div class="choque">⚠ ' + esc(val('o_carroza')) + ' ya está ocupada ese día: orden ' + esc(ch.numero) + ' (' + esc(ch.fallecido) + ') sale a las ' + esc(ch.horaSalida || '¿?') + '. Elija otra carroza u otra hora.</div>' : '';
+}
+async function saveOrden(id) {
+  var prod = byId('productos', val('o_prod'));
+  var p = { id: id, fallecido: val('o_fallecido'), edad: val('o_edad'), fechaDeceso: val('o_fechaDeceso'), clienteId: val('o_cli'), contacto: val('o_contacto'), telefono: val('o_telefono'),
+    productoId: val('o_prod'), ataud: prod ? prod.nombre : '', facturaId: val('o_fac'), lugarVela: val('o_lugarVela'), fechaVela: val('o_fechaVela'), horaVela: val('o_horaVela'),
+    cementerio: val('o_cementerio'), fechaSalida: val('o_fechaSalida'), horaSalida: val('o_horaSalida'), carroza: val('o_carroza'), chofer: val('o_chofer'),
+    fueraChinandega: val('o_fuera'), destino: val('o_destino'), notas: val('o_notas') };
+  if (!String(p.fallecido).trim()) return toast('Escriba el nombre del fallecido', true);
+  var ch = choqueCarroza({ id: id, carroza: p.carroza, fechaSalida: p.fechaSalida, horaSalida: p.horaSalida, estado: 'Programado' });
+  if (ch && !(await confirmar(p.carroza + ' ya tiene la orden ' + ch.numero + ' ese día. ¿Guardar de todas formas?'))) return;
+  var o = await act('saveOrden', p, 'Orden de servicio guardada');
+  closeModal();
+  if (o && !id && await confirmar('Orden ' + o.numero + ' guardada. ¿Imprimirla para el personal?')) printOrden(o.id);
+}
+async function estadoOrden(id, estado) {
+  if (estado === 'Cancelado' && !(await confirmar('¿Cancelar esta orden de servicio?'))) return;
+  await act('estadoOrden', { id: id, estado: estado }, 'Orden: ' + estado);
+  closeModal();
+}
+function printOrden(id) {
+  var o = byId('servicios', id), fila = function (l, v) { return '<tr><th>' + l + '</th><td>' + (v ? esc(v) : '&nbsp;') + '</td></tr>'; };
+  doPrint('<div class="full">' + wm() + docHead('ORDEN DE SERVICIO', o.numero, o.fecha, '', o.sucursalId) +
+    '<table class="ficha">' +
+    '<tr><td colspan="2" class="sec">Fallecido</td></tr>' + fila('Nombre', o.fallecido) + fila('Edad', o.edad) + fila('Fecha de fallecimiento', fdate(o.fechaDeceso)) +
+    '<tr><td colspan="2" class="sec">Familia</td></tr>' + fila('Contrata', o.clienteNombre) + fila('Familiar responsable', o.contacto) + fila('Teléfono', o.telefono) +
+    '<tr><td colspan="2" class="sec">Servicio</td></tr>' + fila('Ataúd', o.ataud ? o.ataud + ' (incluye ' + incluyeAtaud() + ')' : '') +
+    fila('Lugar de vela', o.lugarVela) + fila('Vela', [fdate(o.fechaVela), o.horaVela].filter(String).join(' · ')) +
+    fila('Cementerio', o.cementerio) + fila('Salida', [fdate(o.fechaSalida), o.horaSalida].filter(String).join(' · ')) +
+    fila('Carroza / chofer', [o.carroza, o.chofer].filter(String).join(' · ')) + fila('Fuera de Chinandega', o.fueraChinandega ? 'Sí' + (o.destino ? ' — ' + o.destino : '') : 'No') +
+    fila('Factura', (byId('facturas', o.facturaId) || {}).numero) + fila('Notas', o.notas) + '</table>' +
+    '<p class="txt" style="margin-top:14px"><b>Lista de salida:</b> ☐ Ataúd &nbsp; ☐ Carroza &nbsp; ☐ Sillas &nbsp; ☐ Acompañamiento &nbsp; ☐ Arreglos</p>' +
+    '<div class="firmas" style="margin-top:60px"><div>Responsable de la funeraria</div><div>Familiar</div></div></div>');
+}
+
+/* ======================= CATÁLOGO CON FOTOS ======================= */
+function view_catalogo() {
+  var cat = S.filtros.catCat === undefined ? 'Ataúd' : S.filtros.catCat;
+  var cats = ['Ataúd', 'Urna', 'Arreglo floral', 'Servicio', 'Otro'];
+  var rows = S.data.productos.filter(function (p) { return p.activo && (!cat || p.categoria === cat); });
+  var h = '<div class="toolbar"><select onchange="S.filtros.catCat=this.value;render()"><option value="">Todo el catálogo</option>' + cats.map(function (c) { return '<option' + (c === cat ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
+    '<span class="muted">Toque una foto para verla en grande y enseñársela a la familia.</span></div><div class="catalogo">';
+  if (!rows.length) h += '<div class="empty" style="grid-column:1/-1">No hay productos en esta categoría</div>';
+  rows.forEach(function (p) {
+    var disp = p.esServicio ? '' : (n2(p.stock) - apartados(p.id) > 0 ? '<span class="badge b-ok">Disponible</span>' : '<span class="badge b-bad">Sin existencia</span>');
+    h += '<div class="cat-item"><div class="cat-foto" onclick="verFoto(\'' + p.id + '\')">' + (p.foto ? '<img loading="lazy" src="' + esc(p.foto) + '=w600" alt="">' : '<div class="sin-foto">' + navIc('inventario') + '<span>Sin foto</span></div>') + '</div>' +
+      '<div class="cat-txt"><h4>' + esc(p.nombre) + '</h4>' + (p.descripcion ? '<div class="muted">' + esc(p.descripcion) + '</div>' : '') +
+      (esAtaud(p) ? '<div class="inc">Incluye ' + esc(incluyeAtaud()) + '</div>' : '') +
+      '<div class="pie-cat"><b>' + money(p.precio) + '</b>' + disp + '</div></div></div>';
+  });
+  setView(h + '</div>');
+}
+function verFoto(pid) {
+  var p = byId('productos', pid);
+  if (!p.foto) { if (isAdmin() || S.user.rol === 'Cajero') productoForm(pid); return; }
+  var m = document.getElementById('modal');
+  m.innerHTML = '<div class="visor" onclick="closeModal()"><img src="' + esc(p.foto) + '=w1600" alt=""><div class="visor-txt"><b>' + esc(p.nombre) + '</b> · ' + money(p.precio) + (esAtaud(p) ? '<br><span>Incluye ' + esc(incluyeAtaud()) + '</span>' : '') + '</div></div>';
+  m.classList.remove('hidden');
+}
+function leerFoto(file) {
+  return new Promise(function (res, rej) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1100 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { rej(new Error('No se pudo leer la imagen')); };
+      img.src = r.result;
+    };
+    r.onerror = function () { rej(new Error('No se pudo leer el archivo')); };
+    r.readAsDataURL(file);
+  });
+}
+async function subirFoto(pid, input) {
+  var f = input.files && input.files[0]; if (!f) return;
+  try {
+    var data = await leerFoto(f);
+    var box = document.getElementById('p_fotoPrev'); if (box) box.innerHTML = '<img src="' + data + '" alt="">';
+    var r = await act('subirFoto', { productoId: pid, data: data }, 'Foto guardada');
+    if (r && box) box.innerHTML = '<img src="' + esc(r.foto) + '=w600" alt="">';
+  } catch (e) { toast(e.message || 'No se pudo subir la foto', true); }
+}
+async function quitarFoto(pid) {
+  if (!(await confirmar('¿Quitar la foto de este producto?'))) return;
+  await act('quitarFoto', { productoId: pid }, 'Foto quitada');
+  var box = document.getElementById('p_fotoPrev'); if (box) box.innerHTML = '<div class="sin-foto">' + navIc('inventario') + '<span>Sin foto</span></div>';
+}
+function fotoBox(p) {
+  if (!p || !p.id) return '<div class="full hint">Guarde el producto primero; después podrá agregarle una foto.</div>';
+  return '<div class="full foto-box"><div id="p_fotoPrev" class="cat-foto">' + (p.foto ? '<img src="' + esc(p.foto) + '=w600" alt="">' : '<div class="sin-foto">' + navIc('inventario') + '<span>Sin foto</span></div>') + '</div>' +
+    '<div><b>Foto para el catálogo</b><p class="muted">Tómela con buena luz y de frente. Se guarda en Google Drive de la funeraria.</p>' +
+    '<label class="btn sm gold" style="cursor:pointer">📷 ' + (p.foto ? 'Cambiar foto' : 'Subir foto') + '<input type="file" accept="image/*" style="display:none" onchange="subirFoto(\'' + p.id + '\', this)"></label> ' +
+    (p.foto ? '<button class="btn sm light" type="button" onclick="quitarFoto(\'' + p.id + '\')">Quitar</button>' : '') + '</div></div>';
+}
+
+/* ======================= CIERRE DE CAJA ======================= */
+function cajaSuc() { return S.user.sucursalId || S.suc || (sucActivas().length === 1 ? sucActivas()[0].id : ''); }
+function movCaja(fecha, sucId) {
+  var mov = [], t = { efectivo: 0, transferencia: 0, tarjeta: 0, cheque: 0, otros: 0 };
+  var sumar = function (metodo, monto) { var k = String(metodo || 'Efectivo').toLowerCase(); k = t[k] !== undefined ? k : 'otros'; t[k] += n2(monto); };
+  S.data.facturas.forEach(function (f) {
+    if (f.fecha !== fecha || f.sucursalId !== sucId || f.estado === 'Anulada' || f.tipo === 'Crédito' || f.metodo === 'Plan') return;
+    sumar(f.metodo, f.total); mov.push({ doc: f.numero, que: 'Factura · ' + f.clienteNombre, metodo: f.metodo || 'Efectivo', monto: n2(f.total), usuario: f.usuario });
+  });
+  S.data.pagos.forEach(function (g) {
+    if (g.fecha !== fecha || g.sucursalId !== sucId || g.anulado) return;
+    sumar(g.metodo, g.monto); mov.push({ doc: g.numero, que: 'Abono plan ' + g.planNumero + ' · ' + g.clienteNombre, metodo: g.metodo || 'Efectivo', monto: n2(g.monto), usuario: g.usuario });
+  });
+  Object.keys(t).forEach(function (k) { t[k] = Math.round(t[k] * 100) / 100; });
+  t.total = Math.round((t.efectivo + t.transferencia + t.tarjeta + t.cheque + t.otros) * 100) / 100;
+  return { t: t, mov: mov };
+}
+function view_caja() {
+  var suc = cajaSuc(), fecha = S.filtros.cajaFecha || today();
+  setActions('');
+  if (!suc) {
+    setView('<div class="card"><h3>¿De qué sucursal es la caja?</h3><p class="muted">Cada sucursal cierra su propia caja.</p><div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      sucActivas().map(function (x) { return '<button class="btn gold" onclick="S.suc=\'' + x.id + '\';render()">' + esc(x.nombre) + '</button>'; }).join('') + '</div></div>');
+    return;
+  }
+  var r = movCaja(fecha, suc), t = r.t;
+  var cierre = (S.data.cierres || []).filter(function (c) { return c.fecha === fecha && c.sucursalId === suc; })[0];
+  var linea = function (l, v, cls) { return '<div class="cj-l' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><b>' + money(v) + '</b></div>'; };
+  var h = '<div class="toolbar"><input type="date" value="' + fecha + '" max="' + today() + '" onchange="S.filtros.cajaFecha=this.value;render()" style="min-width:160px"><span class="muted">Caja de <b>' + esc(nombreSuc(suc)) + '</b>' + (S.user.sucursalId ? '' : ' · cambie de sucursal en el selector de abajo a la izquierda') + '</span></div>';
+  h += '<div class="grid2"><div class="card"><h3>Lo que dice el sistema</h3>' + linea('Efectivo', t.efectivo, 'big') + linea('Transferencias', t.transferencia) + linea('Tarjeta', t.tarjeta) + linea('Cheques', t.cheque) + (t.otros ? linea('Otros', t.otros) : '') + linea('Total del día', t.total, 'tot') +
+    '<p class="muted" style="margin-top:10px">Incluye facturas de contado y abonos a planes. No incluye facturas a crédito ni anuladas.</p></div>';
+  if (cierre) {
+    var dif = n2(cierre.diferencia);
+    h += '<div class="card"><h3>Caja cerrada</h3><p>Cerrada por <b>' + esc(cierre.usuario) + '</b>.</p>' + linea('Efectivo según sistema', cierre.efectivo) + linea('Efectivo contado', cierre.efectivoContado) +
+      '<div class="cj-l tot ' + (dif === 0 ? 'ok' : 'bad') + '"><span>' + (dif === 0 ? 'Cuadra exacto' : dif > 0 ? 'Sobrante' : 'Faltante') + '</span><b>' + money(Math.abs(dif)) + '</b></div>' +
+      (cierre.notas ? '<p class="muted">Notas: ' + esc(cierre.notas) + '</p>' : '') +
+      '<div style="margin-top:12px"><button class="btn light" onclick="printCierre(\'' + cierre.id + '\')">🖨 Imprimir cierre</button> ' + (isAdmin() ? '<button class="btn light" onclick="reabrirCaja(\'' + cierre.id + '\')">Reabrir</button>' : '') + '</div></div></div>';
+  } else {
+    h += '<div class="card"><h3>Cerrar la caja</h3><div class="form" style="grid-template-columns:1fr">' +
+      '<label>Efectivo contado en mano (' + cur() + ')<input id="cj_contado" type="number" step="0.01" min="0" oninput="cajaDif(' + t.efectivo + ')" style="font-size:20px"></label>' +
+      '<div id="cj_dif" class="cj-l tot"><span>Diferencia</span><b>—</b></div>' +
+      '<label>Notas (opcional)<input id="cj_notas" placeholder="Ej. se pagó un flete con efectivo de caja"></label></div>' +
+      '<button class="btn gold" style="margin-top:12px" onclick="cerrarCaja(\'' + fecha + '\')">Cerrar caja del ' + fdate(fecha) + '</button></div></div>';
+  }
+  h += '<div class="card"><h3>Movimientos del día (' + r.mov.length + ')</h3>' + (r.mov.length ? '<div class="tbl-wrap"><table><tr><th>Documento</th><th>Concepto</th><th>Forma de pago</th><th>Usuario</th><th class="num">Monto</th></tr>' +
+    r.mov.map(function (m) { return '<tr><td><b>' + esc(m.doc) + '</b></td><td>' + esc(m.que) + '</td><td>' + esc(m.metodo) + '</td><td class="muted">' + esc(m.usuario || '') + '</td><td class="num">' + money(m.monto) + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">Sin movimientos ese día</div>') + '</div>';
+  var hist = (S.data.cierres || []).filter(function (c) { return c.sucursalId === suc; }).slice(-15).reverse();
+  h += '<div class="card"><h3>Cierres anteriores</h3>' + (hist.length ? '<div class="tbl-wrap"><table><tr><th>Fecha</th><th>Cerró</th><th class="num">Total sistema</th><th class="num">Efectivo</th><th class="num">Contado</th><th class="num">Diferencia</th><th></th></tr>' +
+    hist.map(function (c) { var d = n2(c.diferencia); return '<tr><td>' + fdate(c.fecha) + '</td><td>' + esc(c.usuario) + '</td><td class="num">' + money(c.totalSistema) + '</td><td class="num">' + money(c.efectivo) + '</td><td class="num">' + money(c.efectivoContado) + '</td><td class="num" style="color:' + (d === 0 ? 'var(--ok)' : 'var(--bad)') + ';font-weight:700">' + (d > 0 ? '+' : '') + money(d) + '</td><td class="acts"><button class="btn sm light" onclick="printCierre(\'' + c.id + '\')">🖨</button></td></tr>'; }).join('') + '</table></div>' : '<div class="empty">Todavía no hay cierres</div>') + '</div>';
+  setView(h);
+}
+function cajaDif(ef) {
+  var c = document.getElementById('cj_contado').value, box = document.getElementById('cj_dif');
+  if (c === '') { box.className = 'cj-l tot'; box.innerHTML = '<span>Diferencia</span><b>—</b>'; return; }
+  var d = Math.round((n2(c) - ef) * 100) / 100;
+  box.className = 'cj-l tot ' + (d === 0 ? 'ok' : 'bad');
+  box.innerHTML = '<span>' + (d === 0 ? 'Cuadra exacto' : d > 0 ? 'Sobrante' : 'Faltante') + '</span><b>' + money(Math.abs(d)) + '</b>';
+}
+async function cerrarCaja(fecha) {
+  var c = document.getElementById('cj_contado').value;
+  if (c === '') return toast('Escriba cuánto efectivo contó', true);
+  if (!(await confirmar('¿Cerrar la caja del ' + fdate(fecha) + ' con ' + money(c) + ' en efectivo?'))) return;
+  if (!S.suc && !S.user.sucursalId) S.suc = cajaSuc();
+  var r = await act('cerrarCaja', { fecha: fecha, efectivoContado: c, notas: val('cj_notas') }, 'Caja cerrada');
+  if (r && await confirmar('Caja cerrada. ¿Imprimir el comprobante?')) printCierre(r.id);
+}
+async function reabrirCaja(id) {
+  if (!(await confirmar('¿Reabrir esta caja? Se borra el cierre y se puede volver a cerrar.'))) return;
+  await act('reabrirCaja', { id: id }, 'Caja reabierta');
+}
+function printCierre(id) {
+  var c = byId('cierres', id), d = n2(c.diferencia), r = movCaja(c.fecha, c.sucursalId);
+  var fila = function (l, v) { return '<tr><th>' + l + '</th><td style="text-align:right">' + money(v) + '</td></tr>'; };
+  doPrint('<div class="full">' + wm() + docHead('CIERRE DE CAJA', fdate(c.fecha), c.fecha, '', c.sucursalId) +
+    '<table class="ficha">' + fila('Efectivo', c.efectivo) + fila('Transferencias', c.transferencia) + fila('Tarjeta', c.tarjeta) + fila('Cheques', c.cheque) + (n2(c.otros) ? fila('Otros', c.otros) : '') +
+    fila('Total del día', c.totalSistema) + fila('Efectivo contado', c.efectivoContado) +
+    '<tr><th>' + (d === 0 ? 'Cuadra exacto' : d > 0 ? 'Sobrante' : 'Faltante') + '</th><td style="text-align:right"><b>' + money(Math.abs(d)) + '</b></td></tr></table>' +
+    (c.notas ? '<p class="txt"><b>Notas:</b> ' + esc(c.notas) + '</p>' : '') +
+    '<p class="txt"><b>Movimientos:</b> ' + r.mov.length + '</p><table class="ficha">' + r.mov.map(function (m) { return '<tr><td>' + esc(m.doc) + '</td><td>' + esc(m.que) + '</td><td>' + esc(m.metodo) + '</td><td style="text-align:right">' + money(m.monto) + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="firmas" style="margin-top:60px"><div>Cerró: ' + esc(c.usuario) + '</div><div>Revisó</div></div></div>');
+}
+
+/* ======================= REPORTES ======================= */
+function lineasFactura(f) {
+  var its = []; try { its = JSON.parse(f.items || '[]'); } catch (e) {}
+  var bruto = its.reduce(function (s, it) { return s + n2(it.cantidad) * n2(it.precio) - n2(it.desc); }, 0);
+  var factor = bruto > 0 ? n2(f.total) / bruto : 1;
+  return its.map(function (it) {
+    var neto = (n2(it.cantidad) * n2(it.precio) - n2(it.desc)) * factor;
+    return { productoId: it.productoId, nombre: it.nombre, cantidad: n2(it.cantidad), carroza: n2(it.carroza), destino: it.destino || '', ingreso: neto - n2(it.carroza) };
+  });
+}
+function datosReporte(mes, suc) {
+  var d = S.data, enS = function (x) { return !suc || x.sucursalId === suc; };
+  var fac = d.facturas.filter(function (f) { return f.estado !== 'Anulada' && f.fecha.slice(0, 7) === mes && enS(f); });
+  var pag = d.pagos.filter(function (g) { return !g.anulado && g.fecha.slice(0, 7) === mes && enS(g); });
+  var porSuc = sucActivas().map(function (s) {
+    var fs = fac.filter(function (f) { return f.sucursalId === s.id; }), gs = pag.filter(function (g) { return g.sucursalId === s.id; });
+    return { sucursal: s.nombre, facturas: fs.length, ventas: fs.reduce(function (a, f) { return a + n2(f.total); }, 0), abonos: gs.reduce(function (a, g) { return a + n2(g.monto); }, 0) };
+  }).filter(function (x) { return !suc || x.sucursal === nombreSuc(suc); });
+  var prod = {}, carro = [];
+  fac.forEach(function (f) {
+    lineasFactura(f).forEach(function (l) {
+      if (l.carroza) carro.push({ factura: f.numero, fecha: f.fecha, cliente: f.clienteNombre, destino: l.destino, monto: l.carroza });
+      var p = byId('productos', l.productoId), k = l.productoId || ('libre:' + l.nombre);
+      if (!prod[k]) prod[k] = { producto: p ? p.nombre : l.nombre, categoria: p ? p.categoria : 'Otro', cantidad: 0, ingreso: 0, costo: 0 };
+      prod[k].cantidad += l.cantidad; prod[k].ingreso += l.ingreso; prod[k].costo += (p ? n2(p.costo) : 0) * l.cantidad;
+    });
+  });
+  var ganancia = Object.keys(prod).map(function (k) { var x = prod[k]; x.ganancia = x.ingreso - x.costo; x.margen = x.ingreso ? x.ganancia / x.ingreso * 100 : 0; return x; }).sort(function (a, b) { return b.ganancia - a.ganancia; });
+  var cob = {};
+  pag.forEach(function (g) {
+    var pl = byId('planes', g.planId), u = pl && pl.cobradorId ? (d.usuarios.filter(function (x) { return x.id === pl.cobradorId; })[0] || {}).nombre : '';
+    var k = u || 'En oficina (' + (g.usuario || '—') + ')';
+    if (!cob[k]) cob[k] = { cobrador: k, recibos: 0, monto: 0 };
+    cob[k].recibos++; cob[k].monto += n2(g.monto);
+  });
+  var cierres = (d.cierres || []).filter(function (c) { return c.fecha.slice(0, 7) === mes && enS(c); });
+  return { fac: fac, pag: pag, porSuc: porSuc, ganancia: ganancia, carro: carro, cob: Object.keys(cob).map(function (k) { return cob[k]; }).sort(function (a, b) { return b.monto - a.monto; }), cierres: cierres };
+}
+function view_reportes() {
+  var mes = S.filtros.repMes || today().slice(0, 7), suc = S.filtros.repSuc || '';
+  var r = datosReporte(mes, suc);
+  var ventas = r.fac.reduce(function (a, f) { return a + n2(f.total); }, 0), abonos = r.pag.reduce(function (a, g) { return a + n2(g.monto); }, 0);
+  var gan = r.ganancia.reduce(function (a, x) { return a + x.ganancia; }, 0), carro = r.carro.reduce(function (a, x) { return a + x.monto; }, 0);
+  setActions('<button class="btn gold" onclick="excelReporte()">⬇ Descargar Excel</button>');
+  var h = '<div class="toolbar"><input type="month" value="' + mes + '" onchange="S.filtros.repMes=this.value;render()" style="min-width:160px">' +
+    '<select onchange="S.filtros.repSuc=this.value;render()"><option value="">Todas las sucursales</option>' + sucActivas().map(function (x) { return '<option value="' + x.id + '"' + (x.id === suc ? ' selected' : '') + '>' + esc(x.nombre) + '</option>'; }).join('') + '</select></div>';
+  h += '<div class="kpis">' + kpi('Ventas facturadas', money(ventas), r.fac.length + ' factura(s)', 'facturas') + kpi('Abonos a planes', money(abonos), r.pag.length + ' recibo(s)', 'planes') +
+    kpi('Ganancia estimada', money(gan), 'Ventas menos costo de productos', 'reportes') + kpi('Carroza fuera de Chinandega', money(carro), r.carro.length + ' servicio(s)', 'reportes') + '</div>';
+  h += '<div class="card"><h3>Ingresos de los últimos 12 meses</h3><div class="chart-box"><canvas id="chartRep"></canvas></div></div>';
+  var tabla = function (titulo, cols, filas, vacio) {
+    return '<div class="card"><h3>' + titulo + '</h3>' + (filas.length ? '<div class="tbl-wrap"><table><tr>' + cols.map(function (c) { return '<th' + (c.n ? ' class="num"' : '') + '>' + c.t + '</th>'; }).join('') + '</tr>' +
+      filas.map(function (f) { return '<tr>' + cols.map(function (c) { var v = f[c.k]; return '<td' + (c.n ? ' class="num"' : '') + '>' + (c.m ? money(v) : c.p ? Math.round(v) + '%' : esc(c.f ? fdate(v) : v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' : '<div class="empty">' + vacio + '</div>') + '</div>';
+  };
+  h += '<div class="grid2">' + tabla('Ventas por sucursal', [{ t: 'Sucursal', k: 'sucursal' }, { t: 'Facturas', k: 'facturas', n: 1 }, { t: 'Ventas', k: 'ventas', n: 1, m: 1 }, { t: 'Abonos', k: 'abonos', n: 1, m: 1 }], r.porSuc, 'Sin ventas') +
+    tabla('Cobros por cobrador', [{ t: 'Cobrador', k: 'cobrador' }, { t: 'Recibos', k: 'recibos', n: 1 }, { t: 'Monto', k: 'monto', n: 1, m: 1 }], r.cob, 'Sin abonos este mes') + '</div>';
+  h += tabla('Ganancia por producto', [{ t: 'Producto', k: 'producto' }, { t: 'Categoría', k: 'categoria' }, { t: 'Vendidos', k: 'cantidad', n: 1 }, { t: 'Ingreso', k: 'ingreso', n: 1, m: 1 }, { t: 'Costo', k: 'costo', n: 1, m: 1 }, { t: 'Ganancia', k: 'ganancia', n: 1, m: 1 }, { t: 'Margen', k: 'margen', n: 1, p: 1 }], r.ganancia, 'Sin ventas este mes');
+  h += '<p class="muted" style="margin:-6px 0 16px">El ingreso de cada producto ya descuenta los descuentos y no incluye el cargo de carroza. La ganancia usa el costo registrado en Inventario.</p>';
+  h += '<div class="grid2">' + tabla('Carroza fuera de Chinandega', [{ t: 'Factura', k: 'factura' }, { t: 'Fecha', k: 'fecha', f: 1 }, { t: 'Lugar', k: 'destino' }, { t: 'Monto', k: 'monto', n: 1, m: 1 }], r.carro, 'Ningún servicio fuera este mes') +
+    tabla('Cierres de caja', [{ t: 'Fecha', k: 'fecha', f: 1 }, { t: 'Sucursal', k: 'suc' }, { t: 'Cerró', k: 'usuario' }, { t: 'Diferencia', k: 'diferencia', n: 1, m: 1 }], r.cierres.map(function (c) { return Object.assign({ suc: nombreSuc(c.sucursalId) }, c); }), 'Sin cierres este mes') + '</div>';
+  setView(h);
+  var labels = [], fv = [], av = [], hoy = new Date();
+  for (var i = 11; i >= 0; i--) {
+    var dt = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1), k = dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2);
+    labels.push(dt.toLocaleDateString('es-NI', { month: 'short', year: '2-digit' }));
+    fv.push(S.data.facturas.filter(function (f) { return f.estado !== 'Anulada' && f.fecha.slice(0, 7) === k && (!suc || f.sucursalId === suc); }).reduce(function (a, f) { return a + n2(f.total); }, 0));
+    av.push(S.data.pagos.filter(function (g) { return !g.anulado && g.fecha.slice(0, 7) === k && (!suc || g.sucursalId === suc); }).reduce(function (a, g) { return a + n2(g.monto); }, 0));
+  }
+  if (window.Chart) new Chart(document.getElementById('chartRep'), { type: 'bar', data: { labels: labels, datasets: [{ label: 'Facturado', data: fv, backgroundColor: '#12291c', borderRadius: 3 }, { label: 'Abonos a planes', data: av, backgroundColor: '#b8862b', borderRadius: 3 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { ticks: { callback: function (v) { return cur() + ' ' + v.toLocaleString('es-NI'); } } } } } });
+}
+function cargarXLSX() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise(function (res, rej) {
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = res; s.onerror = function () { rej(new Error('No se pudo cargar el generador de Excel. Revise la conexión.')); };
+    document.head.appendChild(s);
+  });
+}
+async function excelReporte() {
+  try {
+    await cargarXLSX();
+    var mes = S.filtros.repMes || today().slice(0, 7), suc = S.filtros.repSuc || '', r = datosReporte(mes, suc), wb = XLSX.utils.book_new();
+    var hoja = function (nombre, filas) { XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas.length ? filas : [{ Nota: 'Sin datos' }]), nombre); };
+    var r2 = function (v) { return Math.round(n2(v) * 100) / 100; };
+    hoja('Facturas', r.fac.map(function (f) { return { Numero: f.numero, Fecha: f.fecha, Sucursal: nombreSuc(f.sucursalId), Cliente: f.clienteNombre, Tipo: f.tipo, Pago: f.metodo, Total: r2(f.total) }; }));
+    hoja('Por sucursal', r.porSuc.map(function (x) { return { Sucursal: x.sucursal, Facturas: x.facturas, Ventas: r2(x.ventas), Abonos: r2(x.abonos) }; }));
+    hoja('Ganancia por producto', r.ganancia.map(function (x) { return { Producto: x.producto, Categoria: x.categoria, Vendidos: x.cantidad, Ingreso: r2(x.ingreso), Costo: r2(x.costo), Ganancia: r2(x.ganancia), 'Margen %': Math.round(x.margen) }; }));
+    hoja('Carroza fuera', r.carro.map(function (x) { return { Factura: x.factura, Fecha: x.fecha, Cliente: x.cliente, Lugar: x.destino, Monto: r2(x.monto) }; }));
+    hoja('Abonos', r.pag.map(function (g) { return { Recibo: g.numero, Fecha: g.fecha, Plan: g.planNumero, Cliente: g.clienteNombre, Pago: g.metodo, Monto: r2(g.monto), Registro: g.usuario }; }));
+    hoja('Por cobrador', r.cob.map(function (x) { return { Cobrador: x.cobrador, Recibos: x.recibos, Monto: r2(x.monto) }; }));
+    hoja('Cierres de caja', r.cierres.map(function (c) { return { Fecha: c.fecha, Sucursal: nombreSuc(c.sucursalId), Cerro: c.usuario, 'Total sistema': r2(c.totalSistema), Efectivo: r2(c.efectivo), Contado: r2(c.efectivoContado), Diferencia: r2(c.diferencia) }; }));
+    XLSX.writeFile(wb, 'Reporte ' + mes + (suc ? ' ' + nombreSuc(suc) : '') + ' - Funeraria La Popular.xlsx');
+  } catch (e) { toast(e.message, true); }
+}
+
 /* ======================= CONFIGURACIÓN ======================= */
 function view_config() {
   var c = S.data.config;
@@ -1408,7 +1825,7 @@ function view_config() {
     '<table><tr><th>Sucursal</th><th>Dirección / teléfono</th><th>Serie</th><th>Próxima factura</th><th>Estado</th><th></th></tr>' +
     (S.data.sucursales || []).map(function (x) { return '<tr><td><b>' + esc(x.nombre) + '</b></td><td class="muted">' + esc(x.direccion) + (x.telefono ? ' · ' + esc(x.telefono) : '') + '</td><td><b>' + esc(x.serie) + '</b></td><td>' + esc(x.serie) + '-' + ('000000' + x.sigFactura).slice(-6) + '</td><td>' + badge(x.activo ? 'Activa' : 'Cancelada') + '</td><td class="acts"><button class="btn sm light" onclick="sucursalForm(\'' + x.id + '\')">Editar</button></td></tr>'; }).join('') +
     '</table><br><button class="btn light" onclick="sucursalForm()">＋ Nueva sucursal</button></div>' +
-    '<div class="card"><h3>Paquete de ataúd</h3><div class="form"><label class="full">Todo ataúd incluye<input id="cfg_incluyeAtaud" value="' + esc(incluyeAtaud()) + '"></label></div>' +
+    '<div class="card"><h3>Paquete de ataúd</h3><div class="form"><label class="full">Todo ataúd incluye<input id="cfg_incluyeAtaud" value="' + esc(incluyeAtaud()) + '"></label><label class="full">Carrozas de la funeraria (separadas por coma)<input id="cfg_carrozas" value="' + esc(c.carrozas || 'Carroza 1') + '" placeholder="Ej. Carroza blanca, Carroza negra"></label></div>' +
     '<p class="muted">Cada ataúd se vende como un solo paquete. Este texto sale junto al nombre del ataúd en facturas, cotizaciones y planes.</p></div>' +
     '<div class="card"><h3>Impresión</h3><p class="muted">Facturas y recibos se imprimen en <b>hoja carta</b>: original y copia en la misma hoja, con el logo de la funeraria. También se pueden enviar como imagen por WhatsApp.</p></div>' +
     '<div class="card"><h3>WhatsApp</h3><div class="form">' + f('codigoPais', 'Código de país', '505') + '<label></label>' +
@@ -1418,7 +1835,7 @@ function view_config() {
     '<button class="btn gold" onclick="saveConfig()">Guardar configuración</button>');
 }
 async function saveConfig() {
-  var keys = ['nombre', 'ruc', 'direccion', 'telefono', 'email', 'lema', 'autorizacionDGI', 'moneda', 'incluyeAtaud', 'validezCotizacion', 'pieFactura',
+  var keys = ['nombre', 'ruc', 'direccion', 'telefono', 'email', 'lema', 'autorizacionDGI', 'moneda', 'incluyeAtaud', 'carrozas', 'validezCotizacion', 'pieFactura',
     'codigoPais', 'msgAtraso', 'msgMensual', 'msgRecibo', 'msgFactura'];
   var p = {}; keys.forEach(function (k) { p[k] = val('cfg_' + k); });
   await act('saveConfig', p, 'Configuración guardada').catch(function () {});
