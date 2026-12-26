@@ -62,6 +62,7 @@ button,input,select,textarea{font:inherit}
 .user-sel{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:6px}
 .user-sel .avatar{width:58px;height:58px;font-size:21px}
 .change-user{display:inline-block;margin-top:12px;font-size:13px;color:var(--info);cursor:pointer}
+.change-user.olvide{display:block;margin-top:6px;color:var(--mut,#7a6c55)}
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
 
 /* Layout */
@@ -470,6 +471,7 @@ body.offline [title="Crear orden de servicio"],body.offline #viewActions,body.of
       <div class="pin-dots" id="pinDots"></div>
       <div class="pad" id="pad"></div>
       <a class="change-user" onclick="elegirOtro()">← No soy yo / cambiar usuario</a>
+      <a class="change-user olvide" onclick="olvidePin()">¿Olvidó su PIN?</a>
     </div>
     <div class="err" id="pinErr"></div>
   </div>
@@ -710,6 +712,20 @@ function elegirUsuario(i) {
   document.getElementById('stepUser').classList.add('hidden');
   document.getElementById('stepPin').classList.remove('hidden');
 }
+async function olvidePin() {
+  if (!LOGIN_USER) return;
+  if (LOGIN_USER.offline) return Swal.fire({ icon: 'info', title: 'Sin internet', text: 'Para pedir un PIN nuevo necesita conexión a internet.' });
+  var c = await Swal.fire({ icon: 'question', title: '¿Olvidó su PIN?', html: 'Le avisaremos al administrador para que le dé un <b>PIN temporal</b>. Con él entra y el sistema le pedirá crear uno nuevo.',
+    showCancelButton: true, confirmButtonText: 'Avisar al administrador', cancelButtonText: 'Cancelar' });
+  if (!c.isConfirmed) return;
+  try {
+    var r = await run('olvidePin', { usuario: LOGIN_USER.usuario });
+    var txt = !r.esAdmin ? 'Listo. El administrador verá su solicitud en <b>Usuarios</b>. Pídale su PIN temporal en persona o por teléfono.'
+      : r.hayOtroAdmin ? 'Listo. Pida a otro administrador que le restablezca el PIN desde <b>Usuarios</b>.'
+      : 'Usted es el único administrador. El dueño de la cuenta de Google de la funeraria debe abrir el proyecto en <b>script.google.com</b>, elegir la función <b>restablecerPinAdmin</b> y tocar <b>Ejecutar</b>. El PIN temporal aparece en el registro de ejecución.';
+    Swal.fire({ icon: 'success', title: 'Solicitud enviada', html: txt });
+  } catch (e) { Swal.fire({ icon: 'warning', title: 'Aviso', text: e.message }); }
+}
 function elegirOtro() {
   LOGIN_USER = null; pinBuf = ''; drawDots();
   document.getElementById('pinErr').textContent = '';
@@ -739,7 +755,7 @@ async function tryLogin() {
     document.getElementById('login').classList.add('hidden');
     document.getElementById('app').classList.remove('hidden');
     if (S.data) render(); else await load();
-    if (r.cambiarPin) cambiarPinForm(true);
+    if (r.cambiarPin) cambiarPinForm(true, r.pinTemporal);
     // La llave de la copia sin internet se prepara después de mostrar la app, para no demorar la entrada.
     llaveDePin(usuario, pinUsado).then(function (k) {
       if (!S.user || S.user.usuario !== usuario || LLAVE) return;
@@ -753,9 +769,9 @@ async function tryLogin() {
     pinBuf = ''; drawDots();
   }
 }
-function cambiarPinForm(obligado) {
+function cambiarPinForm(obligado, temporal) {
   modal(obligado ? 'Cambie su PIN' : 'Cambiar mi PIN',
-    (obligado ? '<div class="hint" style="margin-bottom:12px"><b>Por seguridad cambie su PIN ahora.</b> El que usó es muy fácil de adivinar' + (S.user.rol === 'Administrador' ? ' (un administrador necesita al menos 6 números)' : '') + '.</div>' : '') +
+    (obligado && temporal ? '<div class="hint" style="margin-bottom:12px"><b>Entró con un PIN temporal.</b> Cree ahora su propio PIN; en "PIN actual" escriba el temporal que le dieron.</div>' : '') + (obligado && !temporal ? '<div class="hint" style="margin-bottom:12px"><b>Por seguridad cambie su PIN ahora.</b> El que usó es muy fácil de adivinar' + (S.user.rol === 'Administrador' ? ' (un administrador necesita al menos 6 números)' : '') + '.</div>' : '') +
     '<div class="form"><label class="full">PIN actual<input id="pc_act" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>' +
     '<label>PIN nuevo<input id="pc_new" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>' +
     '<label>Repita el PIN nuevo<input id="pc_rep" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label></div>' +
@@ -1003,7 +1019,9 @@ function view_inicio() {
   var pendMes = d.planes.filter(function (p) { return p.estado === 'Activo' && !avisadoMes(p); });
 
   setActions('<button class="btn gold" onclick="docForm(\'factura\')">＋ Nueva factura</button>');
-  var h = '<div class="card"><h3>Ingresos de los últimos 6 meses</h3><div class="chart-box"><canvas id="chartVentas"></canvas></div></div><div class="kpis">' +
+  var pidenPin = S.user.rol === 'Administrador' ? (d.usuarios || []).filter(function (u) { return u.pinSolicitado && u.activo; }) : [];
+  var h = (pidenPin.length ? '<div class="card" style="border-left:4px solid #b5432f;cursor:pointer" onclick="go(\'usuarios\')"><b>' + pidenPin.map(function (u) { return esc(u.nombre); }).join(', ') + '</b> ' + (pidenPin.length > 1 ? 'olvidaron su PIN' : 'olvidó su PIN') + '. Toque aquí para darle un PIN temporal.</div>' : '') +
+    '<div class="card"><h3>Ingresos de los últimos 6 meses</h3><div class="chart-box"><canvas id="chartVentas"></canvas></div></div><div class="kpis">' +
     kpi('Ventas de hoy', money(ventasHoy), fv.filter(function (f) { return f.fecha === hoy; }).length + ' factura(s)', 'facturas') +
     kpi('Ventas del mes', money(ventasMes), 'Facturado en ' + mes, 'facturas') +
     kpi('Abonos a planes (mes)', money(abonosMes), 'Por cobrar: ' + money(porCobrar), 'planes') +
@@ -2051,9 +2069,22 @@ function view_usuarios() {
   setActions('<button class="btn gold" onclick="usuarioForm()">＋ Nuevo usuario</button>');
   var h = '<div class="card"><div class="hint"><b>Administrador</b>: todo. <b>Cajero</b>: facturar, cotizar, registrar pagos adelantados, planes y abonos; no puede anular, cancelar, ajustar inventario ni cambiar la configuración. <b>Cobrador</b>: solo ve su ruta de cobro y registra abonos de los planes que tiene asignados.</div><br><div class="tbl-wrap"><table><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Sucursal</th><th>Estado</th><th>Creado</th><th></th></tr>';
   S.data.usuarios.forEach(function (u) {
-    h += '<tr><td><b>' + esc(u.nombre) + '</b></td><td>' + esc(u.usuario) + '</td><td>' + esc(u.rol) + '</td><td>' + (u.sucursalId ? esc(nombreSuc(u.sucursalId)) : '<span class="muted">Todas</span>') + '</td><td>' + badge(u.activo ? 'Activo' : 'Cancelado') + '</td><td>' + fdate(u.creado) + '</td><td class="acts"><button class="btn sm light" onclick="usuarioForm(\'' + u.id + '\')">Editar</button></td></tr>';
+    h += '<tr><td><b>' + esc(u.nombre) + '</b></td><td>' + esc(u.usuario) + '</td><td>' + esc(u.rol) + '</td><td>' + (u.sucursalId ? esc(nombreSuc(u.sucursalId)) : '<span class="muted">Todas</span>') + '</td><td>' + badge(u.activo ? 'Activo' : 'Cancelado') + (u.pinSolicitado ? ' <span class="badge b-bad" title="Lo pidió el ' + esc(u.pinSolicitado) + '">Pidió nuevo PIN</span>' : '') + '</td><td>' + fdate(u.creado) + '</td><td class="acts"><button class="btn sm light" onclick="usuarioForm(\'' + u.id + '\')">Editar</button>' + (u.activo ? ' <button class="btn sm ' + (u.pinSolicitado ? 'gold' : 'light') + '" onclick="restablecerPin(\'' + u.id + '\')">Restablecer PIN</button>' : '') + '</td></tr>';
   });
   setView(h + '</table></div></div>');
+}
+async function restablecerPin(id) {
+  var u = byId('usuarios', id); if (!u) return;
+  var c = await Swal.fire({ icon: 'question', title: 'Restablecer PIN', html: 'Se creará un <b>PIN temporal</b> para <b>' + esc(u.nombre) + '</b>. Su PIN anterior dejará de funcionar y al entrar tendrá que crear uno nuevo.',
+    showCancelButton: true, confirmButtonText: 'Crear PIN temporal', cancelButtonText: 'Cancelar' });
+  if (!c.isConfirmed) return;
+  try {
+    var r = await act('restablecerPin', { id: id });
+    Swal.fire({ icon: 'success', title: 'PIN temporal de ' + esc(r.nombre),
+      html: '<div style="font-size:42px;letter-spacing:8px;font-weight:700;margin:8px 0;font-family:monospace">' + esc(r.pin) + '</div>' +
+        '<p>Déselo a <b>' + esc(r.nombre) + '</b> en persona o por llamada. Al entrar, el sistema le pedirá crear su propio PIN.</p><p class="muted" style="font-size:13px">Este PIN no se vuelve a mostrar.</p>',
+      confirmButtonText: 'Listo' });
+  } catch (e) {}
 }
 function usuarioForm(id) {
   var u = id ? S.data.usuarios.find(function (x) { return x.id === id; }) : { rol: 'Cajero', activo: true };
