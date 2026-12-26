@@ -715,14 +715,15 @@ function elegirUsuario(i) {
 async function olvidePin() {
   if (!LOGIN_USER) return;
   if (LOGIN_USER.offline) return Swal.fire({ icon: 'info', title: 'Sin internet', text: 'Para pedir un PIN nuevo necesita conexión a internet.' });
-  var c = await Swal.fire({ icon: 'question', title: '¿Olvidó su PIN?', html: 'Le avisaremos al administrador para que le dé un <b>PIN temporal</b>. Con él entra y el sistema le pedirá crear uno nuevo.',
+  var c = await Swal.fire({ icon: 'question', title: '¿Olvidó su PIN?', html: 'Si usted es cajero o cobrador, le avisaremos al administrador para que le dé un <b>PIN temporal</b>. Si es administrador, el PIN temporal le llega al correo de la funeraria.',
     showCancelButton: true, confirmButtonText: 'Avisar al administrador', cancelButtonText: 'Cancelar' });
   if (!c.isConfirmed) return;
   try {
     var r = await run('olvidePin', { usuario: LOGIN_USER.usuario });
-    var txt = !r.esAdmin ? 'Listo. El administrador verá su solicitud en <b>Usuarios</b>. Pídale su PIN temporal en persona o por teléfono.'
-      : r.hayOtroAdmin ? 'Listo. Pida a otro administrador que le restablezca el PIN desde <b>Usuarios</b>.'
-      : 'Usted es el único administrador. El dueño de la cuenta de Google de la funeraria debe abrir el proyecto en <b>script.google.com</b>, elegir la función <b>restablecerPinAdmin</b> y tocar <b>Ejecutar</b>. El PIN temporal aparece en el registro de ejecución.';
+    var txt = r.esAdmin
+      ? (r.enviado ? 'Le enviamos un <b>PIN temporal</b> al correo <b>' + esc(r.correo) + '</b>. Vale por <b>30 minutos</b>: escríbalo aquí como su PIN y luego cree uno nuevo.<br><span class="muted" style="font-size:13px">Si no le llega, revise la carpeta de spam.</span>'
+        : 'No se pudo enviar el correo. Quien tenga la cuenta de Google de la funeraria puede abrir el proyecto en <b>script.google.com</b> y ejecutar la función <b>restablecerPinAdmin</b>.')
+      : 'Listo. Le avisamos al administrador' + (r.enviado && r.correo ? ' por correo' : '') + '. Él le dará un <b>PIN temporal</b> en persona o por teléfono.';
     Swal.fire({ icon: 'success', title: 'Solicitud enviada', html: txt });
   } catch (e) { Swal.fire({ icon: 'warning', title: 'Aviso', text: e.message }); }
 }
@@ -2006,7 +2007,7 @@ function view_config() {
   var tpl = function (k, l) { return '<label class="full">' + l + '<textarea class="tpl" id="cfg_' + k + '" rows="3">' + esc(c[k]) + '</textarea></label>'; };
   var f = function (k, l, ph, type) { return '<label>' + l + '<input id="cfg_' + k + '" type="' + (type || 'text') + '" value="' + esc(c[k]) + '" placeholder="' + (ph || '') + '"></label>'; };
   setView('<div class="grid2"><div class="card"><h3>Datos de la funeraria</h3><div class="form">' +
-    '<label class="full">Nombre<input id="cfg_nombre" value="' + esc(c.nombre) + '"></label>' + f('ruc', 'RUC', 'J0310000000000') + f('telefono', 'Teléfono') + f('whatsapp', 'WhatsApp de la funeraria', '50583847460') + '<label></label>' +
+    '<label class="full">Nombre<input id="cfg_nombre" value="' + esc(c.nombre) + '"></label>' + f('ruc', 'RUC', 'J0310000000000') + f('telefono', 'Teléfono') + f('whatsapp', 'WhatsApp de la funeraria', '50583847460') + f('correoAvisos', 'Correo del administrador (avisos de PIN)', 'Vacío = la cuenta de Google de la funeraria', 'email') +
     '<label class="full">Dirección<input id="cfg_direccion" value="' + esc(c.direccion) + '"></label>' + f('email', 'Correo') + f('lema', 'Lema') +
     '</div></div><div class="card"><h3>Facturación</h3><div class="form">' +
     f('moneda', 'Moneda', 'C$') + '<label></label>' +
@@ -2037,7 +2038,7 @@ function view_config() {
 }
 async function saveConfig() {
   var keys = ['nombre', 'ruc', 'direccion', 'telefono', 'whatsapp', 'email', 'lema', 'autorizacionDGI', 'moneda', 'incluyeAtaud', 'carrozas', 'validezCotizacion', 'pieFactura', 'categorias', 'formasPago', 'listaSalida', 'pieCotizacion', 'notaConstancia',
-    'codigoPais', 'msgAtraso', 'msgMensual', 'msgRecibo', 'msgFactura'];
+    'codigoPais', 'msgAtraso', 'msgMensual', 'msgRecibo', 'msgFactura', 'correoAvisos'];
   var p = {}; keys.forEach(function (k) { p[k] = val('cfg_' + k); });
   await act('saveConfig', p, 'Configuración guardada').catch(function () {});
 }
