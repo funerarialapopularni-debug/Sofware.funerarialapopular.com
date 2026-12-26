@@ -449,6 +449,29 @@ body.offline [title="Crear orden de servicio"],body.offline #viewActions,body.of
 .brand small{font-size:12px;letter-spacing:.5px}
 .login-card p{font-size:15px}
 .swal2-title{font-family:var(--serif)!important;font-weight:600!important}
+
+/* Entrada compacta: en computadora el logo va a la izquierda y el teclado a la derecha, sin tener que bajar */
+#loginLogo{width:190px;max-width:70%;display:block;margin:0 auto 6px}
+.login-card .pad{gap:7px}
+.login-card .pad button{padding:11px 0;font-size:20px}
+.login-card .pin-dots{margin-bottom:12px}
+.login-card .user-sel{margin-bottom:2px}
+.login-card .user-sel .avatar{width:40px;height:40px;font-size:18px}
+.login-card .change-user{margin-top:8px}
+@media (min-width:820px){
+  .login-card{width:720px;max-width:94vw;display:grid;grid-template-columns:270px 1fr;gap:0;align-items:center;padding:30px 34px}
+  .login-brand{padding-right:30px;border-right:1px solid var(--goldsoft);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%}
+  #loginLogo{width:220px;max-width:100%}
+  .login-main{padding-left:30px}
+  .login-card h1{font-size:22px}
+  .login-card .user-list{max-height:none}
+}
+@media (max-height:740px) and (max-width:819px){
+  #loginLogo{width:130px}
+  .login-card{padding:22px 22px 18px}
+  .login-card h1{font-size:20px}
+  .login-card .pad button{padding:9px 0;font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -459,8 +482,11 @@ body.offline [title="Crear orden de servicio"],body.offline #viewActions,body.of
 <!-- LOGIN -->
 <div id="login">
   <div class="login-card">
-    <img id="loginLogo" alt="Funeraria La Popular" style="width:230px;max-width:80%;display:block;margin:0 auto 8px">
-    <h1>Funeraria La Popular</h1>
+    <div class="login-brand">
+      <img id="loginLogo" alt="Funeraria La Popular">
+      <h1>Funeraria La Popular</h1>
+    </div>
+    <div class="login-main">
     <div id="stepUser">
       <p>¿Quién va a entrar?</p>
       <div class="user-list" id="userList"><div class="muted">Cargando usuarios…</div></div>
@@ -474,6 +500,7 @@ body.offline [title="Crear orden de servicio"],body.offline #viewActions,body.of
       <a class="change-user olvide" onclick="olvidePin()">¿Olvidó su PIN?</a>
     </div>
     <div class="err" id="pinErr"></div>
+    </div>
   </div>
 </div>
 
